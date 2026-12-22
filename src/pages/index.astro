@@ -1,25 +1,26 @@
 ---
-import { Font } from 'astro:assets';
-import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import AuthorIntro from '../components/AuthorIntro.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { selectPosts } from '../lib/posts';
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const posts = selectPosts(await getCollection('blog'), {
+  includeDrafts: import.meta.env.DEV,
+});
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Notas técnicas</title>
-    <link rel="canonical" href={canonicalUrl} />
-    <Font cssVariable="--font-source-serif" />
-    <Font cssVariable="--font-inter" />
-    <Font cssVariable="--font-jetbrains-mono" />
-  </head>
-  <body>
-    <main class="mx-auto max-w-[1120px] px-6 py-10">
-      <h1 class="font-serif text-4xl tracking-tight">Notas técnicas</h1>
+<BaseLayout description={SITE.tagline}>
+  <AuthorIntro />
+  <section aria-labelledby="notas" class="mt-10">
+    <h2 id="notas" class="text-2xl font-bold tracking-tight">
+      Notas
+    </h2>
+    {posts.length > 0 ? (
+      posts.map((post) => <PostCard post={post} />)
+    ) : (
       <p class="text-muted mt-5">Todavía no hay notas publicadas.</p>
-    </main>
-  </body>
-</html>
+    )}
+  </section>
+</BaseLayout>

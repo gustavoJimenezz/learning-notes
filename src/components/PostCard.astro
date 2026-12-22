@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostMeta from './PostMeta.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="border-line border-b py-8">
+  <h3 class="font-serif text-2xl leading-snug font-semibold wrap-anywhere">
+    <a
+      href={`/notas/${post.id}/`}
+      class="hover:text-accent-hover underline-offset-4 hover:underline"
+    >
+      {post.data.title}
+    </a>
+  </h3>
+  <p class="text-muted mt-3 mb-5 max-w-[68ch] wrap-anywhere">
+    {post.data.description}
+  </p>
+  <PostMeta post={post} />
+</article>

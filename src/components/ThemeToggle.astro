@@ -1,0 +1,19 @@
+<button
+  type="button"
+  data-theme-toggle
+  class="border-muted hover:bg-surface cursor-pointer border px-3 py-2 text-sm noscript:hidden"
+>
+  Cambiar tema
+</button>
+
+<script>
+  import { toggleTheme } from '../lib/theme';
+
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () =>
+    toggleTheme({
+      root: document.documentElement,
+      prefersDark: () => matchMedia('(prefers-color-scheme: dark)').matches,
+      getStorage: () => window.localStorage,
+    }),
+  );
+</script>

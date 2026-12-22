@@ -16,7 +16,7 @@ Son 5 tareas, en orden de dependencia. Los 30 minutos de límite cuentan la impl
   - RF: RF-2, RF-5, RF-6, RF-20, RF-21, RF-22, RF-23, RF-24 (la lógica, sin interfaz).
   - Hecho cuando: los tests demuestran que un dato inválido, una captura sin texto alternativo y una dirección duplicada detienen el build indicando el archivo; que una captura inexistente solo avisa; y que los borradores se excluyen y el orden es estable.
 
-- [ ] **T3. Estructura común, tema, portada y 404**
+- [x] **T3. Estructura común, tema, portada y 404**
   - Depende de: T2.
   - Incluye: `BaseLayout`, `SiteHeader`, `SiteFooter`, `ThemeToggle`, `AuthorIntro`, `PostCard`, `PostMeta`, `index.astro` y `404.astro`.
   - RF: RF-1, RF-2, RF-4, RF-14, RF-15, RF-16, RF-17, RF-18, RF-19.
@@ -30,9 +30,9 @@ Son 5 tareas, en orden de dependencia. Los 30 minutos de límite cuentan la impl
 
 - [ ] **T5. Primera nota y cierre**
   - Depende de: T4 y de los datos del autor (abajo).
-  - Incluye: "SDD sobre TDD con Claude" en `src/content/blog/sdd-sobre-tdd-con-claude.mdx`, a partir de `elements/content_draft.md`, sus capturas, los datos reales en `site.ts` y el test de orden de secciones sobre las notas reales.
+  - Incluye: "SDD sobre TDD con Claude" en `src/content/blog/sdd-sobre-tdd-con-claude.mdx`, con el contenido de `elements/content_draft.md` según "Origen del contenido de la primera nota" del plan, sus capturas, los datos reales en `site.ts` y el test de orden de secciones sobre las notas reales.
   - RF: RF-1, RF-6, RF-8, RF-10, RF-13, RF-14, RF-16, RF-17 (verificación final con contenido real).
-  - Hecho cuando: no quedan datos provisionales, el build no avisa de capturas ausentes, apruebas el contenido y se completa el recorrido manual portada → nota → portada en 360 px y escritorio, en ambos temas, solo con teclado y sin JavaScript.
+  - Hecho cuando: el texto publicado coincide con el del borrador salvo los cambios aprobados, no quedan datos provisionales, el build no avisa de capturas ausentes, apruebas el contenido y se completa el recorrido manual portada → nota → portada en 360 px y escritorio, en ambos temas, solo con teclado y sin JavaScript.
 
 ## Datos que debe aportar el autor antes de T5
 - Nombre del blog y frase de presentación.

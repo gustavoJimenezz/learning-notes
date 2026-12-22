@@ -89,6 +89,12 @@ El sitio se publica en la raíz del dominio. El servidor propio solo entrega los
 - Las capturas usan la imagen estándar de Markdown con ruta relativa, dentro de `Figure` si llevan pie. `Comparison` agrupa dos `Figure`.
 - No se usan etiquetas `<img>` ni imports de imágenes: se saltarían la comprobación de capturas.
 
+### Origen del contenido de la primera nota
+- La única fuente es `elements/content_draft.md`, desde el título "SDD sobre TDD con Claude" hasta el final. La plantilla y el esquema del curso que lo preceden no se publican.
+- Se conserva el texto del autor. Solo se adapta el formato: datos al frontmatter, TL;DR en `Tldr`, capturas con su pie en `Figure` y enlaces sueltos en una sección Bibliografía.
+- Se omiten los comentarios internos. Cualquier cambio de redacción se propone al autor antes de aplicarlo.
+- El borrador original no se modifica.
+
 ### Comportamiento en el navegador
 | Elemento | Con JavaScript | Sin JavaScript |
 | :--- | :--- | :--- |

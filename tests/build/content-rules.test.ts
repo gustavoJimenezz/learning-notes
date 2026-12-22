@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
-import { readFile, rm } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { buildSite, TEMP_DIR, type BuildResult } from './build-site';
+import { buildSite, type BuildResult } from './build-site';
 
 const SETS = ['valid', 'invalid-data', 'missing-alt', 'duplicate'] as const;
 let results: Record<(typeof SETS)[number], BuildResult>;
@@ -14,7 +14,9 @@ beforeAll(async () => {
   results = Object.fromEntries(builds) as typeof results;
 }, 60_000);
 
-afterAll(() => rm(TEMP_DIR, { recursive: true, force: true }));
+afterAll(() =>
+  Promise.all(Object.values(results).map((result) => result.remove())),
+);
 
 describe('build with valid notes', () => {
   it('publishes notes, but not drafts', () => {

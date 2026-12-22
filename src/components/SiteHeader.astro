@@ -1,0 +1,15 @@
+---
+import { SITE } from '../config/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="border-line border-b">
+  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-6 px-6 py-4">
+    <a href="/" class="flex min-w-0 items-center gap-3 font-semibold">
+      <span class="bg-accent size-[18px] shrink-0" aria-hidden="true"></span>
+      <span class="min-w-0 wrap-anywhere">{SITE.name}</span>
+      <span class="sr-only">, ir a la portada</span>
+    </a>
+    <ThemeToggle />
+  </div>
+</header>

@@ -1,0 +1,13 @@
+---
+import { AUTHOR, SITE } from '../config/site';
+import ProfileLinks from './ProfileLinks.astro';
+---
+
+<footer class="bg-surface border-line text-muted border-t py-12 text-sm">
+  <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
+    <p>
+      {SITE.name}, por {AUTHOR.name}
+    </p>
+    <ProfileLinks label="Perfiles del autor" />
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/format-date';
+import { getReadingTime } from '../lib/reading-time';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  author?: string;
+}
+
+const { post, author } = Astro.props;
+const { category, pubDate, tags } = post.data;
+---
+
+<div class="text-muted flex flex-wrap items-center justify-between gap-4 text-sm">
+  <ul class="flex flex-wrap gap-x-4 gap-y-1">
+    {author && <li>{author}</li>}
+    <li>
+      <time datetime={pubDate.toISOString().slice(0, 10)}>
+        {formatDate(pubDate)}
+      </time>
+    </li>
+    <li>{getReadingTime(post.body ?? '')} min de lectura</li>
+    <li>{category}</li>
+  </ul>
+  <ul aria-label="Etiquetas" class="flex flex-wrap gap-2">
+    {tags.map((tag) => (
+      <li class="border-line border px-2 py-1 font-mono text-[11px] wrap-anywhere uppercase">
+        {tag}
+      </li>
+    ))}
+  </ul>
+</div>

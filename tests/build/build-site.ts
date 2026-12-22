@@ -5,6 +5,7 @@ import {
   mkdtemp,
   readdir,
   readFile,
+  rm,
   writeFile,
 } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -13,12 +14,13 @@ import { CATEGORIES } from '../../src/config/site';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const FIXTURES = join(ROOT, 'tests/fixtures');
-export const TEMP_DIR = join(ROOT, '.tmp');
+const TEMP_DIR = join(ROOT, '.tmp');
 
 export interface BuildResult {
   exitCode: number;
   output: string;
   outDir: string;
+  remove: () => Promise<void>;
 }
 
 /** Builds a temporary copy of the real project whose notes are the given fixture set. */
@@ -71,6 +73,7 @@ export async function buildSite(fixtureSet: string): Promise<BuildResult> {
           exitCode: error ? Number(error.code ?? 1) : 0,
           output: stdout + stderr,
           outDir: join(site, 'dist'),
+          remove: () => rm(site, { recursive: true, force: true }),
         }),
     );
   });

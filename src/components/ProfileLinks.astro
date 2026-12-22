@@ -1,0 +1,25 @@
+---
+import { AUTHOR } from '../config/site';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+{AUTHOR.profiles.length > 0 && (
+  <ul aria-label={label} class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    {AUTHOR.profiles.map(({ label, url }) => (
+      <li>
+        <a
+          href={url}
+          rel="me"
+          class="text-accent hover:text-accent-hover underline underline-offset-4"
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

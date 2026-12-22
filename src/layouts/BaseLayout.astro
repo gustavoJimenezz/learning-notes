@@ -1,0 +1,81 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Font, getImage } from 'astro:assets';
+import defaultShareImage from '../assets/site/share.png';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE } from '../config/site';
+import { THEME_INIT_SCRIPT } from '../lib/theme';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: { src: ImageMetadata; alt: string };
+  /** For pages without an address of their own, such as the 404. */
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  type = 'website',
+  image = { src: defaultShareImage, alt: SITE.name },
+  noIndex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const shareImage = await getImage({
+  src: image.src,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpeg',
+});
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline set:html={THEME_INIT_SCRIPT} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noIndex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <Fragment>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+      </Fragment>
+    )}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="es" />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-source-serif" />
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#contenido"
+      class="bg-ink text-bg sr-only px-4 py-2 focus:not-sr-only focus:absolute"
+    >
+      Saltar al contenido
+    </a>
+    <SiteHeader />
+    <main id="contenido" class="mx-auto w-full max-w-[1120px] grow px-6 py-10">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

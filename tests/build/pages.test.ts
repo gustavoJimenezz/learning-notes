@@ -1,0 +1,88 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { AUTHOR, CATEGORIES, SITE } from '../../src/config/site';
+import { buildSite, type BuildResult } from './build-site';
+
+let valid: BuildResult;
+let empty: BuildResult;
+
+beforeAll(async () => {
+  [valid, empty] = await Promise.all([buildSite('valid'), buildSite('empty')]);
+}, 60_000);
+
+afterAll(() => Promise.all([valid?.remove(), empty?.remove()]));
+
+const page = (build: BuildResult, path: string) =>
+  readFile(join(build.outDir, path), 'utf8');
+
+const meta = (html: string, name: string) =>
+  html.match(
+    new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`),
+  )?.[1];
+
+describe('home page', () => {
+  it('introduces the author and the blog', async () => {
+    const html = await page(valid, 'index.html');
+    for (const text of [SITE.name, SITE.tagline, AUTHOR.name, AUTHOR.role]) {
+      expect(html).toContain(text);
+    }
+    for (const { url } of AUTHOR.profiles) expect(html).toContain(url);
+  });
+
+  it('lists every published note with its data and link', async () => {
+    const html = await page(valid, 'index.html');
+    const cards = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
+    expect(cards).toHaveLength(2);
+    expect(cards[0]).toContain('href="/notas/breve/"');
+    expect(cards[1]).toContain('href="/notas/capturas/"');
+    for (const text of [
+      'Nota de prueba.',
+      '10 de enero de 2026',
+      '1 min de lectura',
+      CATEGORIES[0],
+      'prueba',
+    ]) {
+      expect(cards[0]).toContain(text);
+    }
+    expect(html).not.toContain('Borrador');
+  });
+
+  it('says so when there are no notes', async () => {
+    expect(empty.exitCode, empty.output).toBe(0);
+    const html = await page(empty, 'index.html');
+    expect(html).toContain('Todavía no hay notas publicadas.');
+    expect(html).not.toContain('<article');
+  });
+});
+
+describe('404 page', () => {
+  it('explains the problem and links to the home page', async () => {
+    const html = await page(empty, '404.html');
+    expect(html).toContain('Página no encontrada');
+    expect(html).toMatch(/<main[\s\S]*href="\/"[\s\S]*<\/main>/);
+    expect(meta(html, 'robots')).toBe('noindex');
+  });
+});
+
+describe('every page', () => {
+  it.each(['index.html', '404.html', 'notas/breve/index.html'])(
+    '%s has header, theme control and footer',
+    async (path) => {
+      const html = await page(valid, path);
+      expect(html).toMatch(/<header[\s\S]*href="\/"[\s\S]*<\/header>/);
+      expect(html).toMatch(/<header[\s\S]*data-theme-toggle[\s\S]*<\/header>/);
+      expect(html).toMatch(/<footer[\s\S]*<\/footer>/);
+    },
+  );
+
+  it('offers title, description and an absolute image when shared', async () => {
+    const html = await page(valid, 'notas/breve/index.html');
+    expect(meta(html, 'og:title')).toBe('Breve');
+    expect(meta(html, 'og:description')).toBe('Nota de prueba.');
+    expect(meta(html, 'og:url')).toBe('https://notas.example.com/notas/breve/');
+    const image = new URL(meta(html, 'og:image') ?? '');
+    expect(image.origin).toBe('https://notas.example.com');
+    await expect(page(valid, image.pathname)).resolves.toBeTruthy();
+  });
+});

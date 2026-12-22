@@ -1,0 +1,23 @@
+---
+import { AUTHOR, SITE } from '../config/site';
+import ProfileLinks from './ProfileLinks.astro';
+---
+
+<section class="border-line border-b pb-10">
+  <h1 class="font-serif text-[clamp(2rem,4vw,3.25rem)] leading-[1.15] tracking-tight wrap-anywhere">
+    {SITE.name}
+  </h1>
+  <p class="mt-5 max-w-[68ch] font-serif text-xl leading-relaxed">
+    {SITE.tagline}
+  </p>
+  <div class="mt-8 flex max-w-[68ch] flex-col gap-3">
+    <p>
+      <span class="font-semibold">{AUTHOR.name}</span>
+      <span class="text-muted block font-mono text-xs uppercase">
+        {AUTHOR.role}
+      </span>
+    </p>
+    <p class="text-muted">{AUTHOR.bio}</p>
+    <ProfileLinks label="Perfiles de contacto" />
+  </div>
+</section>

@@ -1,8 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { selectPosts } from '../../lib/posts';
 
-// Bare version: task T4 adds the layout and the reading components.
+// Bare version: task T4 adds the reading components.
 export async function getStaticPaths() {
   const posts = selectPosts(await getCollection('blog'), {
     includeDrafts: import.meta.env.DEV,
@@ -14,19 +15,13 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{post.data.title}</title>
-  </head>
-  <body>
-    <main>
-      <article>
-        <h1>{post.data.title}</h1>
-        <Content />
-      </article>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+>
+  <article>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>
