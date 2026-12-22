@@ -4,3 +4,4 @@ dist/
 elements/
 docs/
 *.md
+.tmp/

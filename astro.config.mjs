@@ -1,7 +1,9 @@
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { appDomain } from './src/config/app-domain.ts';
+import { checkCaptures } from './src/plugins/check-captures.ts';
 
 export default defineConfig({
   output: 'static',
@@ -9,6 +11,7 @@ export default defineConfig({
   prerenderConflictBehavior: 'error',
   integrations: [appDomain(), mdx()],
   markdown: {
+    processor: satteri({ mdastPlugins: [checkCaptures] }),
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
       defaultColor: 'light-dark()',

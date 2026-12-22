@@ -10,7 +10,7 @@ Son 5 tareas, en orden de dependencia. Los 30 minutos de límite cuentan la impl
   - RF: RF-14 (URL pública).
   - Hecho cuando: con `APP_DOMAIN` definida, el build genera `dist/` y la URL pública usa ese dominio; sin ella o con un valor inválido, falla indicando la variable. Prettier no modifica `elements/` ni `docs/`.
 
-- [ ] **T2. Reglas de contenido**
+- [x] **T2. Reglas de contenido**
   - Depende de: T1.
   - Incluye: `site.ts` con datos provisionales identificados como tales, esquema y colección de archivos `.mdx` en `src/content/blog/`, `posts.ts`, `reading-time.ts`, `format-date.ts`, `sections.ts`, `hero-image.ts`, `check-captures.ts` y notas de prueba `.mdx` en `tests/fixtures/`.
   - RF: RF-2, RF-5, RF-6, RF-20, RF-21, RF-22, RF-23, RF-24 (la lógica, sin interfaz).
