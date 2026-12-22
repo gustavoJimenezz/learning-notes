@@ -96,7 +96,7 @@ El sitio se publica en la raíz del dominio. El servidor propio solo entrega los
 - Se omiten los comentarios internos. Cualquier cambio de redacción se propone al autor antes de aplicarlo.
 - El borrador original no se modifica.
 - El texto del TL;DR se publica como resumen, sin el título "TL;DR", por decisión del autor.
-- Las capturas y sus pies se omiten por ahora, por decisión del autor. Se pueden añadir después sin cambiar el resto de la nota.
+- Las capturas están en `src/assets/blog/sdd-sobre-tdd-con-claude/`. Cada pie describe solo lo que se ve en su imagen.
 
 ### Comportamiento en el navegador
 | Elemento | Con JavaScript | Sin JavaScript |

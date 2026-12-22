@@ -26,6 +26,12 @@ El objetivo de esta **prueba de concepto** fue aplicar esa teoría en un caso re
 
 **SDD (_Spec-Driven Development_)** es una metodología para desarrollar software asistido por IA partiendo de especificaciones estructuradas como fuente de verdad. En este caso, las articulé apoyándome en la notación **EARS** (_Easy Approach to Requirements Syntax_): una forma pragmática de organizar y redactar requisitos mediante plantillas estandarizadas que reducen la ambigüedad tanto para el equipo humano como para el modelo.
 
+<Figure caption="Patrones de sintaxis EARS utilizados para estructurar requisitos sin ambigüedades.">
+
+![Plantillas de notación EARS](../../assets/blog/sdd-sobre-tdd-con-claude/patrones-ears.png)
+
+</Figure>
+
 Si bien hoy existen diversos frameworks que ya abstraen e integran este flujo para facilitar su adopción, el objetivo de esta nota es entender y aplicar los fundamentos puros de SDD.
 
 #### Enfoques según el ciclo de vida de la especificación
@@ -49,6 +55,12 @@ El ciclo de vida de desarrollo de software (**SDLC**) nativo de IA transforma lo
 7. **Validación:** verificación objetiva del cumplimiento de requisitos y regresiones (`tests/` · resultados de validación).
 8. **Iteración:** incorporación de nuevas specs, ajustes y tareas; se reinicia el ciclo (`spec.md` · `plan.md` · `tasks.md`).
 
+<Figure caption="Flujo iterativo desde el Setup hasta la Iteración con sus artefactos asociados.">
+
+![Diagrama del bucle SDLC nativo de IA](../../assets/blog/sdd-sobre-tdd-con-claude/ciclo-sdd.png)
+
+</Figure>
+
 ---
 
 ### Aplicación práctica: evidencias del proyecto
@@ -57,7 +69,25 @@ Arranqué con el template de `nschurmann/hola-ai` (el que compartió MoureDev), 
 
 Primero cerré `docs/constitution.md` para el frontend. Me interesaba que funcionara como un límite duro y no como decoración: stack cerrado, modo _spec-anchored_, nada de inventar endpoints fuera del contrato, `shared/` sin importar `features/`, cálculo decimal sin `parseFloat` y una regla de verificación explícita (`npm run typecheck` y `npm run build` en verde, más recorrido manual). De ahí bajé a `AGENTS.md` con los comandos desde `frontend/`, convenciones de archivos y `[NECESITA ACLARACIÓN]` donde todavía faltaba definir herramientas como ESLint o Prettier. Con esa base armé el circuito de specs (`docs/specs/NNN-*/`) —entrevista EARS, revisión QA contra contrato, `plan.md`, `tasks.md` en bloques chicos, implementación con freno por tarea, tabla de validación y cambio primero en la spec—.
 
+<Figure caption="Árbol de documentación y carpetas docs/specs/NNN-*/ adaptadas al frontend.">
+
+![Estructura de documentación y specs generada](../../assets/blog/sdd-sobre-tdd-con-claude/estructura-docs.png)
+
+</Figure>
+
 En la práctica, el bucle me sirvió más como guardia de alcance que como magia: cada vez que quise meter un extra (ajustes de caja, filtros rápidos de stock, vistas de márgenes) tuve que tocar la spec antes que el código. Para validar dividí el trabajo en dos planos: en backend seguí con `poetry run pytest`, mientras que en el frontend me apoyé en `tsc -b && vite build` y en una tabla RF contra pasos manuales para revisar foco de escáner, `Enter`/`Esc` en modales y errores `422`.
+
+<Figure caption="Vista de caja y ventas, con los atajos de teclado a la vista.">
+
+![Panel de ventas del POS, con el buscador, el resumen de compra y los atajos de teclado](../../assets/blog/sdd-sobre-tdd-con-claude/paneles-pos01.png)
+
+</Figure>
+
+<Figure caption="Vista de administración: importación de la lista de precios.">
+
+![Panel de administración del POS, en la pantalla para importar una lista de precios](../../assets/blog/sdd-sobre-tdd-con-claude/paneles-pos02.png)
+
+</Figure>
 
 Cuando el flujo ya estaba asentado, usé la misma lógica para planear el deploy. Reordené el repo para separar el proxy de desarrollo (Vite hacia `:8000`) del empaquetado final (FastAPI sirviendo `dist/`, migraciones con `alembic` y base en `docker compose`), y abrí specs para variables de entorno, CORS, cookies `httpOnly` y orden de arranque antes de tocar scripts.
 

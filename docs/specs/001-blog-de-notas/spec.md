@@ -88,5 +88,4 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 
 ## Dudas abiertas
 Ninguna bloquea esta versión. Mejoras previstas, por decisión del autor:
-- Capturas de la primera nota.
 - Rol, foto y perfiles del autor. Sin perfiles, la historia H4 queda cubierta solo en parte.
