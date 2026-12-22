@@ -1,0 +1,25 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notas técnicas</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <Font cssVariable="--font-source-serif" />
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </head>
+  <body>
+    <main class="mx-auto max-w-[1120px] px-6 py-10">
+      <h1 class="font-serif text-4xl tracking-tight">Notas técnicas</h1>
+      <p class="text-muted mt-5">Todavía no hay notas publicadas.</p>
+    </main>
+  </body>
+</html>

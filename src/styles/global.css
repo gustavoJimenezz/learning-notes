@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* The active theme is the resolved `color-scheme`: the device preference by
+   default, or the one forced with `data-theme` on <html>. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg: light-dark(#ffffff, #080e19);
+  --color-surface: light-dark(#f7f7f7, #111c2e);
+  --color-ink: light-dark(#111418, #f4f0e6);
+  --color-muted: light-dark(#5f6670, #a9b3c2);
+  --color-line: light-dark(#e2e4e7, #24334a);
+  --color-accent: light-dark(#111418, #d6b56f);
+  --color-accent-hover: light-dark(#5f6670, #b89652);
+  --color-code: light-dark(#f7f7f7, #050912);
+}
+
+@theme inline {
+  --font-serif: var(--font-source-serif);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans;
+  }
+}
