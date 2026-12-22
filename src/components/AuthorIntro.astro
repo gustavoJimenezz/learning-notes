@@ -13,9 +13,11 @@ import ProfileLinks from './ProfileLinks.astro';
   <div class="mt-8 flex max-w-[68ch] flex-col gap-3">
     <p>
       <span class="font-semibold">{AUTHOR.name}</span>
-      <span class="text-muted block font-mono text-xs uppercase">
-        {AUTHOR.role}
-      </span>
+      {AUTHOR.role && (
+        <span class="text-muted block font-mono text-xs uppercase">
+          {AUTHOR.role}
+        </span>
+      )}
     </p>
     <p class="text-muted">{AUTHOR.bio}</p>
     <ProfileLinks label="Perfiles de contacto" />

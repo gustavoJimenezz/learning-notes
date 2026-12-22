@@ -19,7 +19,7 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 ## Requisitos funcionales (criterios de aceptación en EARS)
 
 ### Portada
-- RF-1: CUANDO un visitante abre la portada, EL SISTEMA muestra quién es el autor, qué hace, una frase que presenta el blog y enlaces a sus perfiles profesionales.
+- RF-1: CUANDO un visitante abre la portada, EL SISTEMA muestra el nombre y la presentación del autor, una frase que presenta el blog y, si están definidos, su rol y enlaces a sus perfiles profesionales.
 - RF-2: CUANDO un visitante abre la portada, EL SISTEMA lista todas las notas publicadas, de la más nueva a la más antigua, con título, descripción, fecha, categoría, etiquetas y tiempo de lectura.
 - RF-3: CUANDO el visitante elige una nota del listado, EL SISTEMA abre su página de lectura.
 - RF-4: SI no hay notas publicadas, ENTONCES EL SISTEMA muestra un mensaje que lo indica en lugar del listado.
@@ -33,11 +33,11 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 - RF-10: MIENTRAS el visitante recorre la nota en escritorio, EL SISTEMA mantiene visible el índice y señala la sección actual.
 - RF-11: CUANDO el visitante pulsa copiar en un bloque de código, EL SISTEMA copia su contenido completo y confirma la acción.
 - RF-12: SI la copia falla, ENTONCES EL SISTEMA lo indica y el código sigue siendo seleccionable.
-- RF-13: EL SISTEMA muestra al final de cada nota una tarjeta con el nombre, el rol y una presentación breve del autor.
+- RF-13: EL SISTEMA muestra al final de cada nota una tarjeta con el nombre, una presentación breve del autor y, si está definido, su rol.
 - RF-14: CUANDO se comparte el enlace de una nota en un servicio con vista previa, EL SISTEMA ofrece su título, su descripción y una imagen; si la nota no tiene imagen propia, ofrece una general del blog.
 
 ### Navegación y tema
-- RF-15: EL SISTEMA muestra en todas las páginas una cabecera con enlace a la portada y control de tema, y un pie con los perfiles del autor.
+- RF-15: EL SISTEMA muestra en todas las páginas una cabecera con enlace a la portada y control de tema, y un pie con el nombre del autor y, si están definidos, sus perfiles.
 - RF-16: CUANDO un visitante entra sin haber elegido tema, EL SISTEMA usa el claro o el oscuro según la preferencia de su dispositivo; si no hay preferencia, usa el claro.
 - RF-17: CUANDO el visitante cambia el tema, EL SISTEMA lo aplica de inmediato y lo recuerda en ese navegador.
 - RF-18: SI no es posible recordar la elección, ENTONCES EL SISTEMA la mantiene en la página actual sin mostrar errores.
@@ -87,7 +87,6 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 - Recorrido manual portada → nota → portada en móvil y escritorio, en ambos temas y solo con teclado.
 
 ## Dudas abiertas
-- [NECESITA ACLARACIÓN] Nombre público del blog y frase de presentación.
-- [NECESITA ACLARACIÓN] Rol, presentación, foto y perfiles del autor (nombre: Gustavo Jimenez Crespo).
-- [NECESITA ACLARACIÓN] Categorías iniciales y cuál corresponde a la primera nota.
-- [NECESITA ACLARACIÓN] Capturas de la primera nota: se publica sin ellas y se añadirán más adelante.
+Ninguna bloquea esta versión. Mejoras previstas, por decisión del autor:
+- Capturas de la primera nota.
+- Rol, foto y perfiles del autor. Sin perfiles, la historia H4 queda cubierta solo en parte.

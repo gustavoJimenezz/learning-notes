@@ -28,20 +28,14 @@ Son 5 tareas, en orden de dependencia. Los 30 minutos de límite cuentan la impl
   - RF: RF-3, RF-5, RF-6, RF-7, RF-8, RF-9, RF-10, RF-11, RF-12, RF-13, RF-14, RF-22, RF-23.
   - Hecho cuando: el build de las notas de prueba enlaza la portada con cada nota, no genera página para el borrador y muestra la nota completa y la breve sin huecos; los tests cubren la copia correcta y la fallida; y el índice fijo señala la sección actual en un navegador de escritorio.
 
-- [ ] **T5. Primera nota y cierre**
+- [x] **T5. Primera nota y cierre**
   - Depende de: T4 y de los datos del autor (abajo).
   - Incluye: "SDD sobre TDD con Claude" en `src/content/blog/sdd-sobre-tdd-con-claude.mdx`, con el contenido de `elements/content_draft.md` según "Origen del contenido de la primera nota" del plan, sin capturas por ahora, los datos reales en `site.ts` y el test de orden de secciones sobre las notas reales.
   - RF: RF-1, RF-6, RF-8, RF-10, RF-13, RF-14, RF-16, RF-17 (verificación final con contenido real).
   - Hecho cuando: el texto publicado coincide con el del borrador salvo los cambios aprobados, no quedan datos provisionales, el build no avisa de capturas ausentes, apruebas el contenido y se completa el recorrido manual portada → nota → portada en 360 px y escritorio, en ambos temas, solo con teclado y sin JavaScript.
 
-## Datos que debe aportar el autor antes de T5
-- Nombre del blog y frase de presentación.
-- Nombre, rol, presentación, perfiles y, si quiere, foto.
-- Categorías iniciales, y la categoría y la descripción de la primera nota.
-- Imagen general para compartir. Las capturas de la nota quedan para más adelante.
-- Valor de `APP_DOMAIN` para publicar.
-
-T1 a T4 se pueden hacer sin estos datos.
+## Datos del autor
+Definidos: nombre del blog, frase, nombre, presentación, categoría y descripción de la nota. Aplazados: capturas, rol, foto y perfiles. El valor de `APP_DOMAIN` se define en el `.env` de quien publica.
 
 ## Cobertura de requisitos
 | RF | Tareas | RF | Tareas | RF | Tareas |

@@ -24,7 +24,13 @@ const meta = (html: string, name: string) =>
 describe('home page', () => {
   it('introduces the author and the blog', async () => {
     const html = await page(valid, 'index.html');
-    for (const text of [SITE.name, SITE.tagline, AUTHOR.name, AUTHOR.role]) {
+    for (const text of [
+      SITE.name,
+      SITE.tagline,
+      AUTHOR.name,
+      AUTHOR.role ?? '',
+      AUTHOR.bio,
+    ]) {
       expect(html).toContain(text);
     }
     for (const { url } of AUTHOR.profiles) expect(html).toContain(url);

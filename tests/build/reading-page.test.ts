@@ -70,7 +70,7 @@ describe('full note', () => {
     const card = full.match(
       /<section[^>]*aria-label="Sobre el autor"[\s\S]*?<\/section>/,
     )?.[0];
-    for (const text of [AUTHOR.name, AUTHOR.role, AUTHOR.bio]) {
+    for (const text of [AUTHOR.name, AUTHOR.role ?? '', AUTHOR.bio]) {
       expect(card).toContain(text);
     }
   });

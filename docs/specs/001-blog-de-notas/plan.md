@@ -62,7 +62,7 @@ Cualquier otro campo se rechaza, para detectar erratas. Las reglas también vale
 
 ### Sitio y autor (`site.ts`)
 - **Sitio:** nombre, frase de presentación, imagen general para compartir y categorías.
-- **Autor:** nombre, rol, presentación, foto opcional y perfiles (etiqueta y URL).
+- **Autor:** nombre y presentación; opcionales, rol, foto y perfiles (etiqueta y URL).
 
 ### Configuración del entorno
 | Variable | Regla |
@@ -194,5 +194,5 @@ Al probar la instalación, `npm audit` informó de 6 vulnerabilidades (4 moderad
 | RF-23 | `posts.ts`, `notas/[id].astro` | Unitario, build |
 | RF-24 | `astro.config.mjs` | Build |
 
-## 7. Pendiente de confirmar
-- [NECESITA ACLARACIÓN] Nombre del blog, datos del autor, categorías y capturas definitivas. Hacen falta para publicar, no para empezar.
+## 7. Pendiente
+No quedan decisiones que bloqueen esta versión. Las mejoras previstas están al final de `spec.md`.

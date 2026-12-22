@@ -1,11 +1,9 @@
 ---
 title: 'SDD sobre TDD con Claude: diseñar y desplegar una web POS de inventario sin perder el control del codebase'
-# PLACEHOLDER: description and category proposed by the assistant, pending approval.
 description: Cómo usé SDD y requisitos EARS sobre mi base de TDD para llevar un punto de venta de escritorio a la web con Claude, sin perder el control del código.
 pubDate: 2026-12-21
 category: Desarrollo con IA
 tags: [ia, sdd, tdd, claude, pos, deploy]
-draft: true
 ---
 
 <Summary>
@@ -54,8 +52,6 @@ El ciclo de vida de desarrollo de software (**SDLC**) nativo de IA transforma lo
 ---
 
 ### Aplicación práctica: evidencias del proyecto
-
-### Evidencias y notas
 
 Arranqué con el template de `nschurmann/hola-ai` (el que compartió MoureDev), pero al llevarlo a un frontend SPA de punto de venta y gestión comercial (React 18, TypeScript `strict`, Vite y Zustand) hablando con FastAPI bajo `/api`, el copy-paste no alcanzó. El backend ya tenía arquitectura hexagonal y endpoints probados, así que el trabajo real fue atar los prompts a lo que sí dolía en producción: montos en `string` con `HALF_UP`, cookies `httpOnly`, atajos `F1-F12`, fronteras por `index.ts` y el contrato de `backend/docs/architecture/API-CONTRACT.md`.
 

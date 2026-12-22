@@ -18,7 +18,11 @@ import { AUTHOR } from '../config/site';
   )}
   <div class="min-w-0">
     <p class="font-semibold">{AUTHOR.name}</p>
-    <p class="text-muted mt-1 font-mono text-[11px] uppercase">{AUTHOR.role}</p>
+    {AUTHOR.role && (
+      <p class="text-muted mt-1 font-mono text-[11px] uppercase">
+        {AUTHOR.role}
+      </p>
+    )}
     <p class="text-muted mt-3 text-sm leading-relaxed">{AUTHOR.bio}</p>
   </div>
 </section>
