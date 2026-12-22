@@ -3,5 +3,4 @@ dist/
 .astro/
 elements/
 docs/
-specs/
 *.md

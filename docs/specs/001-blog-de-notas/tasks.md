@@ -8,7 +8,7 @@ Son 5 tareas, en orden de dependencia. Los 30 minutos de límite cuentan la impl
   - Depende de: nada.
   - Incluye: dependencias del plan con TypeScript 6, configuración de Astro con la integración de MDX (`@astrojs/mdx`), Tailwind, Vitest y Prettier, `.gitignore`, `.env.example`, `app-domain.ts`, tokens de ambos temas, fuentes y una portada mínima. Revisar `npm audit`.
   - RF: RF-14 (URL pública).
-  - Hecho cuando: con `APP_DOMAIN` definida, el build genera `dist/` y la URL pública usa ese dominio; sin ella o con un valor inválido, falla indicando la variable. Prettier no modifica `elements/`, `docs/` ni `specs/`.
+  - Hecho cuando: con `APP_DOMAIN` definida, el build genera `dist/` y la URL pública usa ese dominio; sin ella o con un valor inválido, falla indicando la variable. Prettier no modifica `elements/` ni `docs/`.
 
 - [ ] **T2. Reglas de contenido**
   - Depende de: T1.

@@ -34,7 +34,7 @@ Gestor de paquetes: `npm`.
 - Estilos con Tailwind; tokens en `global.css`. Paleta: tema claro monocromático de `elements/web_estructure.md`; tema oscuro de la variante dark de `elements/color_palette.md`.
 
 ## Reglas
-- Lee docs/constitution.md y la spec activa antes de tocar código. Si algo contradice la constitución, detente y avisa.
+- Lee docs/constitution.md y la spec activa (`docs/specs/NNN-<nombre>/`) antes de tocar código. Si algo contradice la constitución, detente y avisa.
 - No agregues funcionalidades fuera de la spec aprobada; primero se cambia la spec.
 - No agregues dependencias sin justificarlas en el `plan.md` de la spec.
 - No agregues SSR, base de datos, login, comentarios propios, CMS ni panel de administración.
