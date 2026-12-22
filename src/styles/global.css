@@ -23,6 +23,11 @@
   --color-accent: light-dark(#111418, #d6b56f);
   --color-accent-hover: light-dark(#5f6670, #b89652);
   --color-code: light-dark(#f7f7f7, #050912);
+  --color-problem: light-dark(#b42318, #fda29b);
+  --color-solution: light-dark(#067647, #75e0a7);
+
+  /* Keeps lines of the note between 65 and 75 characters. */
+  --container-note: 38rem;
 }
 
 @theme inline {
@@ -39,5 +44,95 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+}
+
+/* Markdown output, which cannot carry utility classes of its own. */
+@layer components {
+  .note {
+    @apply font-serif text-lg leading-relaxed wrap-anywhere;
+
+    > :first-child {
+      @apply mt-0;
+    }
+
+    :is(h2, h3, h4) {
+      @apply scroll-mt-8 font-sans font-bold tracking-tight;
+    }
+
+    h2 {
+      @apply mt-11 mb-4 text-2xl;
+    }
+
+    h3 {
+      @apply mt-9 mb-3 text-xl;
+    }
+
+    h4 {
+      @apply mt-7 mb-2 text-base;
+    }
+
+    :is(p, ul, ol) {
+      @apply my-5;
+    }
+
+    ul {
+      @apply list-disc pl-6;
+    }
+
+    ol {
+      @apply list-decimal pl-6;
+    }
+
+    li {
+      @apply my-2;
+    }
+
+    a {
+      @apply text-accent hover:text-accent-hover underline underline-offset-4;
+    }
+
+    hr {
+      @apply border-line my-10;
+    }
+
+    blockquote {
+      @apply border-accent my-8 border-l-[3px] pl-5 text-xl leading-snug font-semibold;
+    }
+
+    :not(pre) > code {
+      @apply bg-surface border-line border px-1.5 py-0.5 font-mono text-[0.85em];
+    }
+
+    pre {
+      @apply p-4 leading-normal;
+      /* Shiki sets the background inline. */
+      background-color: transparent !important;
+    }
+
+    table {
+      @apply w-full border-collapse font-sans text-sm wrap-normal;
+    }
+
+    :is(th, td) {
+      @apply border-line border px-3 py-2 text-left align-top;
+    }
+
+    img {
+      @apply border-line h-auto max-w-full border;
+    }
+
+    :is(figure, aside, .note-summary) p {
+      @apply my-0;
+    }
+
+    :is(aside, .note-summary) p + p {
+      @apply mt-3;
+    }
+  }
+
+  /* Text left by check-captures when the file is missing. */
+  .note .note-capture > p:not(:has(img)) {
+    @apply border-muted text-muted border border-dashed p-6 text-sm;
   }
 }

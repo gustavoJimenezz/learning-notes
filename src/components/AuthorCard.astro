@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { AUTHOR } from '../config/site';
+---
+
+<section
+  aria-label="Sobre el autor"
+  class="border-line mt-12 flex gap-5 border p-6"
+>
+  {AUTHOR.photo && (
+    <Image
+      src={AUTHOR.photo}
+      alt={`Foto de ${AUTHOR.name}`}
+      width={128}
+      height={128}
+      class="border-line size-16 shrink-0 border object-cover"
+    />
+  )}
+  <div class="min-w-0">
+    <p class="font-semibold">{AUTHOR.name}</p>
+    <p class="text-muted mt-1 font-mono text-[11px] uppercase">{AUTHOR.role}</p>
+    <p class="text-muted mt-3 text-sm leading-relaxed">{AUTHOR.bio}</p>
+  </div>
+</section>

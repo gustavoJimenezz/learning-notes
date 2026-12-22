@@ -58,15 +58,17 @@ describe('findMisplacedSections', () => {
   it('accepts ordered, partial and unknown sections', () => {
     expect(
       findMisplacedSections(
-        '## TL;DR\n## Contexto\n## Otra\n### Conclusiones\n## Bibliografia',
+        '## Contexto\n## Otra\n### Conclusiones\n## Bibliografia',
       ),
     ).toEqual([]);
   });
 
   it('reports sections out of order', () => {
     expect(
-      findMisplacedSections('## Conclusiones\n\n## Contexto\n\n## TL;DR'),
-    ).toEqual(['Contexto', 'TL;DR']);
+      findMisplacedSections(
+        '## Bibliografía\n\n## Conclusiones\n\n## Contexto',
+      ),
+    ).toEqual(['Conclusiones', 'Contexto']);
   });
 
   it('ignores headings inside code blocks', () => {

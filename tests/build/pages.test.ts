@@ -33,9 +33,10 @@ describe('home page', () => {
   it('lists every published note with its data and link', async () => {
     const html = await page(valid, 'index.html');
     const cards = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
-    expect(cards).toHaveLength(2);
+    expect(cards).toHaveLength(3);
     expect(cards[0]).toContain('href="/notas/breve/"');
     expect(cards[1]).toContain('href="/notas/capturas/"');
+    expect(cards[2]).toContain('href="/notas/completa/"');
     for (const text of [
       'Nota de prueba.',
       '10 de enero de 2026',

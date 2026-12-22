@@ -26,7 +26,7 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 
 ### Página de lectura
 - RF-5: CUANDO un visitante abre una nota, EL SISTEMA muestra título, autor, fecha, tiempo de lectura, categoría, etiquetas y, si existe, la imagen de portada.
-- RF-6: EL SISTEMA presenta las secciones que tenga la nota en este orden: TL;DR, Contexto, Evidencias y notas, Conclusiones y Bibliografía. El TL;DR aparece destacado.
+- RF-6: EL SISTEMA presenta las secciones que tenga la nota en este orden: resumen, Contexto, Evidencias y notas, Conclusiones y Bibliografía. El resumen aparece destacado y sin título.
 - RF-7: DONDE una nota no incluya una sección o un elemento opcional, EL SISTEMA lo omite sin dejar títulos ni huecos vacíos.
 - RF-8: EL SISTEMA admite en las notas subsecciones, listas, citas, código, capturas con pie de foto y comparativas de capturas (antes/después).
 - RF-9: DONDE una nota tenga secciones con título, EL SISTEMA muestra un índice con enlaces a cada una.
@@ -88,6 +88,6 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 
 ## Dudas abiertas
 - [NECESITA ACLARACIÓN] Nombre público del blog y frase de presentación.
-- [NECESITA ACLARACIÓN] Nombre, rol, presentación, foto y perfiles del autor.
+- [NECESITA ACLARACIÓN] Rol, presentación, foto y perfiles del autor (nombre: Gustavo Jimenez Crespo).
 - [NECESITA ACLARACIÓN] Categorías iniciales y cuál corresponde a la primera nota.
-- [NECESITA ACLARACIÓN] Capturas definitivas de la primera nota: el borrador usa rutas provisionales.
+- [NECESITA ACLARACIÓN] Capturas de la primera nota: se publica sin ellas y se añadirán más adelante.

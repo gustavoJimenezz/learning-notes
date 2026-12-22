@@ -37,8 +37,9 @@ Lo marcado como *(probado)* se comprobó en un proyecto desechable con Astro 7.5
 | `AuthorIntro`, `AuthorCard` | Presentación en la portada y tarjeta al final de la nota. | RF-1, RF-13 |
 | `PostCard`, `PostMeta` | Entrada del listado y datos de la nota. | RF-2, RF-3, RF-5 |
 | `TableOfContents` | Índice fijo en escritorio, con la sección actual señalada. | RF-9, RF-10 |
-| `Tldr`, `Callout` | Bloque destacado del TL;DR y avisos dentro del texto. | RF-6, RF-8 |
+| `Summary`, `Callout` | Resumen destacado, sin título, y avisos dentro del texto. | RF-6, RF-8 |
 | `Figure`, `Comparison` | Captura con pie de foto y pareja antes/después con etiqueta de texto. | RF-8, RF-22 |
+| `ScrollableTable` | Las tablas anchas se desplazan dentro de su bloque. | RF-8 |
 | `CodeBlock` | Envuelve los bloques de código y añade el botón de copiar. | RF-8, RF-11, RF-12 |
 
 ## 2. Modelo de datos
@@ -85,15 +86,17 @@ El sitio se publica en la raíz del dominio. El servidor propio solo entrega los
 
 ### Escritura de una nota
 - Secciones con títulos `##`, en el orden de RF-6 y solo las que hagan falta. Las subsecciones usan `###`.
-- El TL;DR va dentro de `Tldr`.
+- El resumen va al principio, dentro de `Summary` y sin título.
 - Las capturas usan la imagen estándar de Markdown con ruta relativa, dentro de `Figure` si llevan pie. `Comparison` agrupa dos `Figure`.
 - No se usan etiquetas `<img>` ni imports de imágenes: se saltarían la comprobación de capturas.
 
 ### Origen del contenido de la primera nota
 - La única fuente es `elements/content_draft.md`, desde el título "SDD sobre TDD con Claude" hasta el final. La plantilla y el esquema del curso que lo preceden no se publican.
-- Se conserva el texto del autor. Solo se adapta el formato: datos al frontmatter, TL;DR en `Tldr`, capturas con su pie en `Figure` y enlaces sueltos en una sección Bibliografía.
+- Se conserva el texto del autor. Solo se adapta el formato: datos al frontmatter, resumen en `Summary`, capturas con su pie en `Figure` y enlaces sueltos en una sección Bibliografía.
 - Se omiten los comentarios internos. Cualquier cambio de redacción se propone al autor antes de aplicarlo.
 - El borrador original no se modifica.
+- El texto del TL;DR se publica como resumen, sin el título "TL;DR", por decisión del autor.
+- Las capturas y sus pies se omiten por ahora, por decisión del autor. Se pueden añadir después sin cambiar el resto de la nota.
 
 ### Comportamiento en el navegador
 | Elemento | Con JavaScript | Sin JavaScript |
@@ -171,7 +174,7 @@ Al probar la instalación, `npm audit` informó de 6 vulnerabilidades (4 moderad
 | RF-3 | `PostCard`, `notas/[id].astro` | Build |
 | RF-4 | `index.astro` | Componentes |
 | RF-5 | `notas/[id].astro`, `PostMeta`, `hero-image.ts` | Unitario, componentes |
-| RF-6 | `sections.ts`, `Tldr` | Unitario, contenido real, manual |
+| RF-6 | `sections.ts`, `Summary` | Unitario, contenido real, manual |
 | RF-7 | `notas/[id].astro` | Componentes, build |
 | RF-8 | `Figure`, `Comparison`, `Callout`, `CodeBlock` | Build, manual |
 | RF-9 | `TableOfContents` | Componentes |

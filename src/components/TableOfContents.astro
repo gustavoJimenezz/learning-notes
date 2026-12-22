@@ -1,0 +1,77 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav
+  aria-labelledby="indice"
+  data-toc
+  class="lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto"
+>
+  <h2 id="indice" class="mb-3 text-sm font-semibold">
+    Contenido
+  </h2>
+  <ul class="border-line border-l text-sm">
+    {headings.map(({ depth, slug, text }) => (
+      <li>
+        <a
+          href={`#${slug}`}
+          class:list={[
+            'text-muted hover:text-ink aria-[current]:border-accent aria-[current]:text-ink -ml-px block border-l-2 border-transparent py-1.5 wrap-anywhere aria-[current]:font-medium',
+            depth === 2 ? 'pl-4' : 'pl-8',
+          ]}
+        >
+          {text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  import { findActiveHeading } from '../lib/active-heading';
+
+  // Slightly below the scroll margin of the headings, so following a link marks it.
+  const READING_LINE = 48;
+
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a'),
+  ];
+  const headings = links.map((link) =>
+    document.getElementById(decodeURIComponent(link.hash.slice(1))),
+  );
+
+  const update = () => {
+    const { scrollHeight } = document.documentElement;
+    const active = findActiveHeading(
+      headings.map((heading) => heading?.getBoundingClientRect().top ?? 0),
+      READING_LINE,
+      scrollY > 0 && scrollY + innerHeight >= scrollHeight - 2,
+    );
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  let isScheduled = false;
+  const schedule = () => {
+    if (isScheduled) return;
+    isScheduled = true;
+    requestAnimationFrame(() => {
+      isScheduled = false;
+      update();
+    });
+  };
+
+  if (links.length > 0) {
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    update();
+  }
+</script>

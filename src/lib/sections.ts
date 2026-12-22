@@ -1,5 +1,4 @@
 export const SECTION_ORDER = [
-  'TL;DR',
   'Contexto',
   'Evidencias y notas',
   'Conclusiones',

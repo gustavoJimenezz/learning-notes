@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'pre'> & { 'data-language'?: string };
+
+const language = Astro.props['data-language'];
+---
+
+<div class="border-line bg-code my-7 border font-mono text-sm" data-code-block>
+  <div class="bg-surface border-line text-muted flex items-center justify-between gap-4 border-b px-3.5 py-2 text-xs">
+    <span>{language === 'plaintext' ? 'texto' : language}</span>
+    <button
+      type="button"
+      data-copy
+      class="hover:text-ink cursor-pointer underline underline-offset-4 noscript:hidden"
+    >
+      Copiar
+    </button>
+    <span class="sr-only" role="status" data-copy-status></span>
+  </div>
+  <pre {...Astro.props}><slot /></pre>
+</div>
+
+<script>
+  import { copyText } from '../lib/copy-text';
+
+  const RESET_DELAY = 2500;
+
+  for (const block of document.querySelectorAll('[data-code-block]')) {
+    const button = block.querySelector('[data-copy]');
+    const status = block.querySelector('[data-copy-status]');
+    const code = block.querySelector('pre');
+    if (!button || !status || !code) continue;
+
+    let timer: number | undefined;
+    button.addEventListener('click', async () => {
+      const copied = await copyText(
+        code.textContent,
+        () => navigator.clipboard,
+      );
+      const message = copied ? 'Copiado' : 'No se pudo copiar';
+      button.textContent = message;
+      status.textContent = message;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = 'Copiar';
+        status.textContent = '';
+      }, RESET_DELAY);
+    });
+  }
+</script>

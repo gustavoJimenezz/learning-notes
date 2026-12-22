@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export interface Profile {
   label: string;
   url: string;
@@ -7,7 +9,7 @@ export interface Profile {
 // PLACEHOLDER: final categories pending from the author (task T5).
 export const CATEGORIES = ['Desarrollo con IA'] as const;
 
-// PLACEHOLDER: every value below is pending from the author (task T5).
+// PLACEHOLDER: values in brackets are pending from the author (task T5).
 export const SITE = {
   name: 'Notas técnicas',
   tagline: '[Frase de presentación pendiente]',
@@ -17,9 +19,10 @@ export const AUTHOR: {
   name: string;
   role: string;
   bio: string;
+  photo?: ImageMetadata;
   profiles: Profile[];
 } = {
-  name: '[Nombre pendiente]',
+  name: 'Gustavo Jimenez Crespo',
   role: '[Rol pendiente]',
   bio: '[Presentación pendiente]',
   profiles: [],
