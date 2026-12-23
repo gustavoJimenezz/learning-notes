@@ -1,0 +1,7 @@
+---
+import { markItemTitles } from '../lib/note-pieces';
+
+const content = markItemTitles(await Astro.slots.render('default'));
+---
+
+<div class="note-wide note-steps my-10" set:html={content} />

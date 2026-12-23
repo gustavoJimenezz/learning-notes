@@ -78,7 +78,23 @@ Resumen destacado, sin título.
 - Las categorías válidas están en `src/config/site.ts`.
 - Las imágenes van en `src/assets/blog/<nombre-de-la-nota>/` y siempre llevan texto alternativo.
 - `Summary`, `Figure`, `Comparison` y `Callout` se usan sin importarlos.
+- Cada `##` se presenta como una sección a todo el ancho y aparece en la barra superior.
+- Si el título lleva dos puntos, lo que va después se muestra como subtítulo.
 - Quita `draft: true` para publicarla.
+
+### Piezas opcionales
+
+Cambian la composición de una parte de la nota. También se usan sin importarlas, con una línea en blanco antes y después de su contenido.
+
+| Pieza | Qué muestra | Qué lleva dentro |
+| :--- | :--- | :--- |
+| `<Split>` | Texto y captura, uno al lado del otro | Texto y un solo `<Figure>` |
+| `<Columns>` | Columnas | Una lista, o dos o tres párrafos |
+| `<Steps>` | Pasos numerados en una cuadrícula | Una lista numerada |
+| `<CaptureStack>` | Capturas anchas, una debajo de otra | Dos o más `<Figure>` |
+| `<QuoteSource>` | La fuente, aparte de la cita | Texto corto, al final de una cita (`>`) |
+
+Hay ejemplos de cada una en el [plan de la spec 002](docs/specs/002-pagina-de-lectura-recorrido/plan.md).
 
 El build se detiene si falta un dato obligatorio o un texto alternativo, o si dos notas comparten dirección.
 

@@ -15,6 +15,8 @@ interface Props {
   image?: { src: ImageMetadata; alt: string };
   /** For pages without an address of their own, such as the 404. */
   noIndex?: boolean;
+  /** The page sets the width and margins of its own content. */
+  fullWidth?: boolean;
 }
 
 const {
@@ -23,6 +25,7 @@ const {
   type = 'website',
   image = { src: defaultShareImage, alt: SITE.name },
   noIndex = false,
+  fullWidth = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
@@ -73,7 +76,13 @@ const shareImage = await getImage({
       Saltar al contenido
     </a>
     <SiteHeader />
-    <main id="contenido" class="mx-auto w-full max-w-[1120px] grow px-6 py-10">
+    <main
+      id="contenido"
+      class:list={[
+        'w-full grow',
+        !fullWidth && 'mx-auto max-w-[1120px] px-6 py-10',
+      ]}
+    >
       <slot />
     </main>
     <SiteFooter />

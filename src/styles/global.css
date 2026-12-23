@@ -30,6 +30,13 @@
   --container-note: 38rem;
 }
 
+:root {
+  --reading-bar: 3rem;
+  /* Same content width as the header and footer: 1120px with their margins. */
+  --note-gutter: 1.5rem;
+  --note-content: 67rem;
+}
+
 @theme inline {
   --font-serif: var(--font-source-serif);
   --font-sans: var(--font-inter);
@@ -52,24 +59,33 @@
   .note {
     @apply font-serif text-lg leading-relaxed wrap-anywhere;
 
-    > :first-child {
-      @apply mt-0;
+    > section {
+      @apply border-line flow-root border-t py-[clamp(3.5rem,8vw,7.5rem)];
     }
 
     :is(h2, h3, h4) {
-      @apply scroll-mt-8 font-sans font-bold tracking-tight;
+      @apply text-balance;
+      scroll-margin-top: calc(var(--reading-bar) + 2.5rem);
     }
 
     h2 {
-      @apply mt-11 mb-4 text-2xl;
+      @apply mb-8 text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.02] font-semibold tracking-[-0.035em];
+    }
+
+    :is(h3, h4) {
+      @apply font-sans leading-tight font-bold tracking-tight;
     }
 
     h3 {
-      @apply mt-9 mb-3 text-xl;
+      @apply mt-14 mb-5 text-[clamp(1.5rem,2.5vw,2.25rem)];
     }
 
     h4 {
-      @apply mt-7 mb-2 text-base;
+      @apply mt-12 mb-4 text-[clamp(1.25rem,2vw,1.75rem)];
+    }
+
+    h2 + h3 {
+      @apply mt-0;
     }
 
     :is(p, ul, ol) {
@@ -93,15 +109,19 @@
     }
 
     hr {
-      @apply border-line my-10;
+      @apply border-line my-14;
     }
 
     blockquote {
-      @apply border-accent my-8 border-l-[3px] pl-5 text-xl leading-snug font-semibold;
+      @apply my-16 text-[clamp(1.5rem,3vw,2.625rem)] leading-[1.18] font-semibold tracking-tight text-balance;
     }
 
     :not(pre) > code {
       @apply bg-surface border-line border px-1.5 py-0.5 font-mono text-[0.85em];
+    }
+
+    blockquote code {
+      @apply font-normal;
     }
 
     pre {
@@ -129,10 +149,192 @@
     :is(aside, .note-summary) p + p {
       @apply mt-3;
     }
+
+    .note-summary p {
+      @apply max-w-[44rem];
+    }
   }
 
   /* Text left by check-captures when the file is missing. */
   .note .note-capture > p:not(:has(img)) {
     @apply border-muted text-muted border border-dashed p-6 text-sm;
+  }
+
+  /* Widths. Text goes in a centered column; each piece may take more room. */
+  :where(.note, .note > section) > * {
+    width: min(var(--container-note), 100% - 2 * var(--note-gutter));
+    margin-inline: auto;
+  }
+
+  .note > section {
+    width: 100%;
+  }
+
+  .note :is(.note-summary, .note-wide),
+  .note > section:has(> .note-wide) > :is(h2, h3, h4) {
+    width: min(var(--note-content), 100% - 2 * var(--note-gutter));
+  }
+
+  .note blockquote {
+    width: min(56rem, 100% - 2 * var(--note-gutter));
+  }
+
+  /* An introduction between a heading and a wide piece starts where they do. */
+  .note :is(h2, h3, h4) + p:has(+ .note-wide) {
+    margin-inline: max(var(--note-gutter), (100% - var(--note-content)) / 2);
+  }
+
+  /* Sections with a look of their own. */
+  .note > :is([data-section='contexto'], [data-section='conclusiones']) {
+    > h2 + p {
+      @apply text-[clamp(1.25rem,1.7vw,1.5rem)] leading-normal;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .note > [data-section='contexto']:not(:has(> .note-wide)) {
+      --start: max(var(--note-gutter), (100% - var(--note-content)) / 2);
+
+      > h2 {
+        @apply float-left mb-0;
+        width: 22rem;
+        margin-left: var(--start);
+      }
+
+      > :not(h2) {
+        width: min(
+          var(--container-note),
+          100% - var(--start) - 25rem - var(--note-gutter)
+        );
+        margin-left: calc(var(--start) + 25rem);
+      }
+
+      > h2 + * {
+        @apply mt-0;
+      }
+    }
+  }
+
+  .note > [data-section='conclusiones'] {
+    --color-bg: light-dark(#111418, #111c2e);
+    --color-surface: light-dark(#1d2228, #080e19);
+    --color-ink: light-dark(#ffffff, #f4f0e6);
+    --color-muted: light-dark(#c3c8cf, #a9b3c2);
+    --color-line: light-dark(#3a4048, #24334a);
+    --color-accent: light-dark(#ffffff, #d6b56f);
+    --color-accent-hover: light-dark(#c3c8cf, #b89652);
+    --color-code: light-dark(#1d2228, #050912);
+    --color-problem: #fda29b;
+    --color-solution: #75e0a7;
+    @apply bg-bg text-ink;
+
+    /* Highlighted code has only two themes: this one is for dark backgrounds. */
+    pre {
+      color-scheme: dark;
+    }
+  }
+
+  /* Text beside a capture. */
+  .note-text > :first-child {
+    @apply mt-0;
+  }
+
+  .note-text > :last-child {
+    @apply mb-0;
+  }
+
+  .note-item-title {
+    @apply mb-3 block font-sans text-2xl leading-tight tracking-tight;
+  }
+
+  /* Columns: a list, or the paragraphs themselves. */
+  .note-columns:not(:has(> :is(ul, ol))),
+  .note-columns > :is(ul, ol) {
+    @apply grid gap-x-16;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .note-columns > :is(ul, ol) {
+    @apply border-ink my-0 list-none gap-x-0 border-t pl-0;
+
+    > li {
+      @apply border-line my-0 border-b py-7 md:border-b-0 md:px-7 md:pb-12 md:first:pl-0;
+    }
+
+    > li + li {
+      @apply md:border-l;
+    }
+  }
+
+  .note-columns > p {
+    @apply mb-0;
+  }
+
+  /* Captures wider than the text. Limited to the screen height, so each one can
+     be seen whole. */
+  .note .note-stack {
+    width: 100%;
+
+    > figure {
+      @apply bg-surface border-line border-t px-6 py-6 last:border-b;
+    }
+
+    img {
+      @apply mx-auto w-auto;
+      max-height: calc(100svh - var(--reading-bar) - 7rem);
+    }
+
+    figcaption {
+      @apply mt-4 text-center text-sm;
+    }
+  }
+
+  /* Steps: all of them in view, in a compact grid. */
+  .note-steps > ol {
+    @apply border-line my-0 grid list-none grid-cols-1 border-t border-l pl-0 sm:grid-cols-2 lg:grid-cols-4;
+    counter-reset: step;
+
+    > li {
+      @apply border-line relative my-0 border-r border-b py-4 pr-4 pl-14 text-base leading-normal lg:p-5;
+      counter-increment: step;
+
+      &::before {
+        content: counter(step);
+        @apply absolute top-4 left-4 text-3xl leading-none font-semibold lg:static lg:mb-3 lg:block lg:text-4xl;
+      }
+    }
+
+    .note-item-title {
+      @apply mb-1 text-lg;
+    }
+  }
+
+  .note > [data-section='bibliografia'] > ol {
+    @apply border-ink border-t pl-0 font-sans text-base;
+    list-style-position: inside;
+
+    > li {
+      @apply border-line my-0 border-b py-4;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.note) {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .note > section > h2 {
+      animation: note-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes note-rise {
+  from {
+    translate: 0 4rem;
   }
 }

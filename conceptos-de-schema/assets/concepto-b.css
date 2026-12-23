@@ -1,0 +1,378 @@
+/* Concept B: the text moves, the evidence stays on stage. */
+.b-text {
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 5rem;
+}
+
+.b-text > * {
+  max-width: 38rem;
+}
+
+.b-text h1 {
+  margin-bottom: 1.75rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.b-summary {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+  font-size: 1.0625rem;
+}
+
+.b-text h2 {
+  margin-top: 7rem;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+.b-text h3 {
+  margin-top: 3rem;
+  font-size: 1.625rem;
+}
+
+.b-text h4 {
+  margin-top: 5rem;
+  font-size: 1.375rem;
+}
+
+.b-text :is(h2, h3, h4) {
+  scroll-margin-top: 2rem;
+}
+
+.b-text > p {
+  margin-top: 1.5rem;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.b-text > figure {
+  margin-block: 2.5rem;
+}
+
+.b-items {
+  margin-top: 2rem;
+  counter-reset: item;
+}
+
+.b-items li {
+  padding: 1.25rem 0 1.25rem 1.5rem;
+  border-left: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.b-items li > strong:first-child {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+ol.b-items li {
+  counter-increment: item;
+}
+
+ol.b-items li > strong:first-child::before {
+  content: counter(item) '. ';
+}
+
+.b-text blockquote {
+  margin-block: 4rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.b-text blockquote span {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.b-sources {
+  margin-top: 1.5rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+  font-size: 0.9375rem;
+}
+
+.b-sources li {
+  padding-block: 0.5rem;
+}
+
+.b-text .cs-author {
+  margin-top: 4rem;
+}
+
+.b-stage {
+  padding: 1.5rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.b-nav a {
+  display: block;
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+.b-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.b-frames {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .b-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .b-stage {
+    position: sticky;
+    top: 0;
+    order: 2;
+    height: 100svh;
+    padding: 0;
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .b-text {
+    padding-right: clamp(2.5rem, 5vw, 5rem);
+    padding-bottom: 30vh;
+  }
+
+  /* One index, two sizes: the whole stage, or a strip above the evidence. */
+  .b-nav {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 3rem clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .b-nav a {
+    padding-block: 0.5rem;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.7vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    transition:
+      color 0.3s,
+      transform 0.4s;
+  }
+
+  .b-nav a[aria-current] {
+    color: var(--ink);
+    transform: translateX(1.5rem);
+  }
+
+  .b-nav a[aria-current]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -1.5rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: -0.375rem;
+    background: var(--accent);
+  }
+
+  .b-showing .b-nav {
+    inset: 0 0 auto;
+    height: 3.5rem;
+    padding: 0 clamp(1rem, 1.7vw, 1.5rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .b-showing .b-nav ul {
+    display: flex;
+    gap: clamp(0.7rem, 1.3vw, 1.25rem);
+    width: 100%;
+  }
+
+  .b-showing .b-nav a {
+    padding: 0.5rem 0;
+    font-family: var(--sans);
+    font-size: clamp(0.75rem, 0.9vw, 0.8125rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transform: none;
+    transition: none;
+  }
+
+  .b-showing .b-nav a[aria-current] {
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .b-showing .b-nav a[aria-current]::before {
+    content: none;
+  }
+
+  .cs-js .b-frames {
+    display: block;
+  }
+
+  .b-frame {
+    position: absolute;
+    inset: 3.5rem 0 0;
+    display: grid;
+    align-content: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(2rem);
+    transition:
+      opacity 0.35s,
+      transform 0.5s,
+      visibility 0s 0.35s;
+  }
+
+  .b-frame.b-on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .b-frame > img {
+    width: 100%;
+    max-height: calc(100svh - 8rem);
+    object-fit: contain;
+    border: 1px solid var(--line);
+  }
+
+  /* The capture already contains large type; keep it at its own size. */
+  .b-frame[data-frame='ears'] > img,
+  .b-frame[data-frame='docs'] > img {
+    width: auto;
+    margin-inline: auto;
+  }
+
+  .b-names {
+    padding-inline: 1.5rem;
+  }
+
+  .b-names li {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: clamp(2.25rem, 4.6vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    transition:
+      color 0.3s,
+      padding 0.4s;
+  }
+
+  .b-names li.b-active {
+    padding-left: 2rem;
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+
+  /* A camera over the diagram: the script moves it to the step being read. */
+  .b-frame.b-camera {
+    display: block;
+    padding: 0;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .b-camera > div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1536px;
+    height: 1024px;
+    transform: var(--camera, none);
+    transform-origin: 0 0;
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .b-camera img {
+    width: 1536px;
+    max-width: none;
+  }
+
+  .b-camera span {
+    position: absolute;
+    border: 4px solid #111418;
+    outline: 3000px solid rgb(255 255 255 / 0.72);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .b-camera span.b-lit {
+    opacity: 1;
+  }
+
+  /* With the evidence on stage, the text keeps only its caption as a cue. */
+  .cs-js .b-text > figure {
+    margin-block: 14vh;
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--line);
+  }
+
+  .cs-js .b-text > figure.b-active {
+    border-color: var(--accent);
+  }
+
+  .cs-js .b-text > figure img {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .cs-js .b-text > figure figcaption {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .cs-js .b-items li {
+    padding-block: 6vh;
+    transition: border-color 0.3s;
+  }
+
+  .cs-js .b-items li.b-active {
+    border-color: var(--accent);
+    box-shadow: inset 2px 0 var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-stage * {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

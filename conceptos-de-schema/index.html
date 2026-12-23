@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Conceptos de estructura</title>
+    <meta
+      name="description"
+      content="Tres estructuras para la página de lectura."
+    />
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/index.css" />
+    <script src="assets/base.js"></script>
+  </head>
+  <body>
+    <a class="cs-sr cs-skip" href="#contenido">Saltar al contenido</a>
+    <header class="cs-header">
+      <a class="cs-brand" href="index.html">Notas técnicas</a>
+      <nav class="cs-switch" aria-label="Conceptos">
+        <a href="concepto-a-recorrido.html" aria-label="Concepto A">A</a
+        ><a href="concepto-b-escenario.html" aria-label="Concepto B">B</a
+        ><a href="concepto-c-lomos.html" aria-label="Concepto C">C</a>
+      </nav>
+      <button
+        type="button"
+        class="cs-theme"
+        data-theme-toggle
+        aria-label="Cambiar tema"
+      >
+        Tema
+      </button>
+    </header>
+    <main id="contenido" class="i-main">
+      <h1>Tres estructuras para la misma nota</h1>
+      <p>
+        Los tres conceptos usan el mismo texto, los mismos colores y las mismas
+        tipografías del blog actual. Lo que cambia es la forma de recorrerlo.
+      </p>
+      <ul class="i-list">
+        <li>
+          <a href="concepto-a-recorrido.html"
+            ><svg viewBox="0 0 320 200" aria-hidden="true" fill="currentColor">
+              <rect x="20" y="18" width="190" height="20" opacity="1" />
+              <rect x="20" y="44" width="130" height="20" opacity="1" />
+              <rect x="20" y="80" width="280" height="1" opacity="1" />
+              <rect x="20" y="96" width="68" height="44" opacity="0.18" />
+              <rect x="96" y="96" width="68" height="44" opacity="1" />
+              <rect x="172" y="96" width="68" height="44" opacity="0.18" />
+              <rect x="248" y="96" width="68" height="44" opacity="0.18" />
+              <rect x="324" y="96" width="68" height="44" opacity="0.18" />
+              <rect x="0" y="156" width="320" height="44" opacity="1" />
+            </svg>
+            <h2>A · Recorrido</h2></a
+          >
+          <p>
+            La nota avanza por escenas a todo el ancho. Los pasos del ciclo se
+            mueven en horizontal al girar la rueda con el mouse encima.
+          </p>
+          <p><strong>Ideal para:</strong> Impacto visual y notas destacadas.</p>
+          <p>
+            <strong>Costo:</strong> Cada nota pide componer más piezas a mano.
+          </p>
+        </li>
+        <li>
+          <a href="concepto-b-escenario.html"
+            ><svg viewBox="0 0 320 200" aria-hidden="true" fill="currentColor">
+              <rect x="150" y="0" width="170" height="200" opacity="0.12" />
+              <rect x="18" y="20" width="100" height="10" opacity="1" />
+              <rect x="18" y="46" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="58" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="70" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="82" width="60" height="4" opacity="0.35" />
+              <rect x="18" y="94" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="106" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="118" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="130" width="60" height="4" opacity="0.35" />
+              <rect x="18" y="142" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="154" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="166" width="100" height="4" opacity="0.35" />
+              <rect x="18" y="178" width="60" height="4" opacity="0.35" />
+              <rect x="172" y="52" width="126" height="96" opacity="1" />
+              <rect x="12" y="82" width="3" height="40" opacity="1" />
+            </svg>
+            <h2>B · Escenario</h2></a
+          >
+          <p>
+            El texto corre a un lado y la evidencia queda fija al otro. Cambia
+            según el párrafo que estás leyendo.
+          </p>
+          <p>
+            <strong>Ideal para:</strong> Notas con muchas capturas o diagramas.
+          </p>
+          <p>
+            <strong>Costo:</strong> Hay que asociar cada párrafo con su
+            evidencia. Sin capturas, el panel solo muestra el índice.
+          </p>
+        </li>
+        <li>
+          <a href="concepto-c-lomos.html"
+            ><svg viewBox="0 0 320 200" aria-hidden="true" fill="currentColor">
+              <rect x="0" y="0" width="22" height="200" opacity="0.15" />
+              <rect x="24" y="0" width="22" height="200" opacity="1" />
+              <rect x="224" y="0" width="22" height="200" opacity="0.15" />
+              <rect x="248" y="0" width="22" height="200" opacity="0.24" />
+              <rect x="272" y="0" width="22" height="200" opacity="0.15" />
+              <rect x="296" y="0" width="22" height="200" opacity="0.24" />
+              <rect x="64" y="24" width="110" height="16" opacity="1" />
+              <rect x="64" y="62" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="74" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="86" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="98" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="110" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="122" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="134" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="146" width="60" height="4" opacity="0.35" />
+              <rect x="64" y="158" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="62" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="74" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="86" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="98" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="110" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="122" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="134" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="146" width="60" height="4" opacity="0.35" />
+              <rect x="136" y="158" width="60" height="4" opacity="0.35" />
+            </svg>
+            <h2>C · Lomos</h2></a
+          >
+          <p>
+            Las secciones están una junto a otra, como libros en un estante.
+            Abrís una y las demás se pliegan.
+          </p>
+          <p>
+            <strong>Ideal para:</strong> Consultar por partes y volver a un
+            punto.
+          </p>
+          <p>
+            <strong>Costo:</strong> La lectura de corrido pide un paso por
+            sección.
+          </p>
+        </li>
+      </ul>
+    </main>
+    <footer class="cs-footer">
+      <p>Notas técnicas, por Gustavo Jimenez Crespo</p>
+    </footer>
+  </body>
+</html>

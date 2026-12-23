@@ -1,0 +1,13 @@
+---
+import { splitFigure } from '../lib/note-pieces';
+
+const { before, figure, after } = splitFigure(
+  await Astro.slots.render('default'),
+);
+---
+
+<div class="note-wide my-14 grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-2">
+  {before && <div class="note-text min-w-0" set:html={before} />}
+  {figure && <div class="min-w-0 [&>figure]:my-0" set:html={figure} />}
+  {after && <div class="note-text min-w-0" set:html={after} />}
+</div>

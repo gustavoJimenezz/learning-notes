@@ -8,6 +8,12 @@ export const SECTION_ORDER = [
 const normalize = (title: string) =>
   title.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
 
+/** Stable name of a section for styles: "Evidencias y notas" is "evidencias-y-notas". */
+export const getSectionKey = (title: string) =>
+  normalize(title)
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
+
 const positions = new Map(
   SECTION_ORDER.map((title, index) => [normalize(title), index]),
 );

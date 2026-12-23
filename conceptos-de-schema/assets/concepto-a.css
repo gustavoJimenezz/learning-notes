@@ -1,0 +1,516 @@
+/* Concept A: every part of the note is a full-width scene. */
+:root {
+  --bar: 3rem;
+  --display: clamp(2.25rem, 4.6vw, 4.25rem);
+  /* Content stays centered, 70rem wide at most. */
+  --gutter: max(clamp(1.25rem, 9vw, 10rem), (100vw - 70rem) / 2);
+}
+
+.a-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.a-bar a {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.a-bar a:hover,
+.a-bar [aria-current] {
+  color: var(--ink);
+}
+
+.a-bar [aria-current] {
+  font-weight: 600;
+}
+
+/* Each link fills as its scene is read. */
+.a-bar a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.5rem -1px 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
+}
+
+.a-scene {
+  padding: clamp(3.5rem, 8vw, 7.5rem) var(--gutter);
+  scroll-margin-top: var(--bar);
+}
+
+.a-scene > h2,
+.a-big {
+  font-family: var(--serif);
+  font-size: var(--display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+/* Opening */
+.a-open {
+  display: grid;
+  align-content: space-between;
+  gap: 3rem;
+  min-height: min(36rem, 100svh - var(--header) - var(--bar));
+  padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) clamp(2rem, 4vw, 3.5rem);
+}
+
+.a-open h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.a-open h1 span {
+  display: block;
+}
+
+.a-title {
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.a-subtitle {
+  max-width: 26em;
+  margin-top: 1.75rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.a-entry {
+  display: grid;
+  gap: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--ink);
+}
+
+.a-summary {
+  max-width: 44rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Context */
+.a-context {
+  display: grid;
+  gap: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.a-lead {
+  font-size: clamp(1.3rem, 1.7vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.a-context .cs-prose {
+  max-width: 44rem;
+}
+
+.a-context .cs-prose p:not(.a-lead) {
+  max-width: 38rem;
+}
+
+/* Theory */
+.a-theory {
+  background: var(--surface);
+}
+
+.a-scene h3 {
+  max-width: 24em;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.a-theory > h3 {
+  margin-top: 2rem;
+}
+
+.a-pair {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* Approaches */
+.a-approaches h4,
+.a-cycle h4 {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.03em;
+}
+
+.a-approaches > p,
+.a-cycle > div > p {
+  margin-top: 1.25rem;
+}
+
+.a-columns {
+  display: grid;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--ink);
+}
+
+.a-columns li {
+  padding: 1.75rem 0 2.5rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.a-columns li > strong:first-child {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Cycle: a sideways strip. The wheel moves it only with the mouse over a step. */
+.a-cycle {
+  padding-inline: 0;
+  border-top: 1px solid var(--line);
+}
+
+.a-cycle > div > :is(h4, p) {
+  margin-inline: var(--gutter);
+}
+
+.a-strip {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  scrollbar-color: var(--muted) transparent;
+  scroll-padding-inline: var(--gutter);
+}
+
+.a-strip ol {
+  display: flex;
+  width: max-content;
+  padding-inline: var(--gutter);
+  counter-reset: step;
+}
+
+.a-strip li {
+  counter-increment: step;
+  scroll-snap-align: start;
+  width: min(78vw, 25rem);
+  min-height: 21rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-right-width: 0;
+  background: var(--bg);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.a-strip li.a-now {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.a-strip li.a-now code {
+  border-color: var(--muted);
+  background: transparent;
+}
+
+@media (pointer: coarse) {
+  .a-strip {
+    scroll-snap-type: x proximity;
+  }
+}
+
+.a-strip li:last-child {
+  border-right-width: 1px;
+}
+
+.a-strip li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 5rem;
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.a-strip li > strong:first-child {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--sans);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.a-diagram {
+  padding: clamp(2rem, 6vw, 6rem) var(--gutter);
+  background: var(--surface);
+}
+
+.a-diagram figure {
+  max-width: min(72rem, max(20rem, (100svh - 10rem) * 1.5));
+  margin-inline: auto;
+}
+
+/* Practice */
+.a-practice {
+  padding-bottom: 0;
+}
+
+.a-practice h3.a-big {
+  max-width: none;
+  font-size: var(--display);
+}
+
+.a-stack {
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.a-stack figure {
+  padding: 1.25rem clamp(1.25rem, 4vw, 4rem) 2rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.a-stack img {
+  width: min(100%, calc((100svh - 11rem) * 1.81));
+  min-width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.a-stack figcaption {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.a-after {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.a-solo {
+  margin-inline: auto;
+}
+
+.a-practice > .a-solo {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.a-quote {
+  padding: clamp(4rem, 10vw, 9rem) var(--gutter);
+  border-block: 1px solid var(--ink);
+  font-family: var(--serif);
+}
+
+.a-quote p {
+  max-width: 28em;
+  margin-inline: auto;
+  font-size: clamp(1.5rem, 3vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.a-quote span {
+  display: block;
+  margin-top: 2rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Conclusions, on the opposite background */
+.a-end {
+  --bg: light-dark(#111418, #111c2e);
+  --surface: light-dark(#1d2228, #080e19);
+  --ink: light-dark(#ffffff, #f4f0e6);
+  --muted: light-dark(#c3c8cf, #a9b3c2);
+  --line: light-dark(#3a4048, #24334a);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.a-end > .a-lead {
+  max-width: 34em;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.a-ends {
+  display: grid;
+  gap: 2.5rem clamp(2.5rem, 7vw, 7rem);
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Sources */
+.a-sources ol {
+  margin-block: clamp(2rem, 5vw, 4rem) 4rem;
+  border-top: 1px solid var(--ink);
+  counter-reset: source;
+}
+
+.a-sources li {
+  position: relative;
+  padding: 1.1rem 0 1.1rem 3.5rem;
+  border-bottom: 1px solid var(--line);
+  counter-increment: source;
+}
+
+.a-sources li::before {
+  content: counter(source);
+  position: absolute;
+  left: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.a-sources li:hover {
+  background: var(--surface);
+}
+
+@media (max-width: 479px) {
+  .cs-switch a {
+    padding-inline: 0.35rem;
+  }
+}
+
+@media (max-width: 899px) {
+  /* No room for five labels: only the current one, or the first at the top. */
+  .cs-js .a-bar a:not([aria-current]) {
+    font-size: 0;
+  }
+
+  .cs-js .a-bar:not(:has([aria-current])) a:first-child {
+    flex: 0 0 auto;
+    padding-right: 1.25rem;
+    font-size: 0.8125rem;
+  }
+
+  :root:not(.cs-js) .a-bar {
+    gap: 1.25rem;
+    overflow-x: auto;
+  }
+
+  :root:not(.cs-js) .a-bar a {
+    flex: none;
+  }
+
+  .a-bar [aria-current] {
+    flex: 0 0 auto;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .a-entry {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .a-context {
+    grid-template-columns: 4fr 8fr;
+  }
+
+  .a-context h2,
+  .a-pair > figure {
+    position: sticky;
+    top: calc(var(--bar) + 2.5rem);
+    align-self: start;
+  }
+
+  .a-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .a-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .a-columns li {
+    padding: 2rem 2rem 4rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+
+  .a-columns li:first-child {
+    padding-left: 0;
+  }
+
+  .a-columns li:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .a-ends {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* The second capture slides over the first one. */
+  .a-stack figure {
+    position: sticky;
+    top: var(--bar);
+    min-height: calc(100svh - var(--bar));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .a-scene > h2,
+    .a-practice h3.a-big,
+    .a-quote p,
+    .a-diagram figure {
+      animation: a-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .a-title {
+      animation: a-drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+@keyframes a-rise {
+  from {
+    transform: translateY(5rem);
+  }
+}
+
+@keyframes a-drift {
+  to {
+    transform: translateX(-4vw);
+  }
+}

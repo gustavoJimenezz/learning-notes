@@ -1,0 +1,91 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  /** Second-level headings only. */
+  sections: MarkdownHeading[];
+}
+
+const { sections } = Astro.props;
+---
+
+<nav
+  aria-label="Contenido"
+  data-reading-bar
+  class="group border-line bg-bg sticky top-0 z-10 h-(--reading-bar) border-b"
+>
+  <ul class="mx-auto flex h-full max-w-[1120px] gap-x-2 overflow-x-auto overflow-y-hidden px-6 [scrollbar-width:none]">
+    {sections.map(({ slug, text }) => (
+      <li class="flex min-w-6 flex-[1_0_auto] group-data-compact:flex-[1_0_0] group-data-compact:has-[[data-shown]]:flex-none">
+        <a
+          href={`#${slug}`}
+          class="text-muted hover:text-ink aria-[current]:text-ink after:bg-accent relative flex w-full items-center pr-4 text-[13px] whitespace-nowrap outline-offset-[-2px] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-(--read,0) aria-[current]:font-semibold group-data-compact:pr-0"
+        >
+          <span class="group-data-compact:max-w-[55vw] group-data-compact:truncate group-data-compact:[a:not([data-shown])>&]:sr-only">
+            {text}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  import { findActiveHeading } from '../lib/active-heading';
+  import { getReadingProgress } from '../lib/reading-progress';
+
+  const bar = document.querySelector<HTMLElement>('[data-reading-bar]');
+  const list = bar?.querySelector('ul');
+  const links = [...(list?.querySelectorAll('a') ?? [])];
+  const sections = links.map((link) => {
+    const id = decodeURIComponent(link.hash.slice(1));
+    return document.getElementById(id)?.closest('section');
+  });
+
+  const update = () => {
+    if (!bar) return;
+    const { scrollHeight } = document.documentElement;
+    const isPageEnd = scrollY > 0 && scrollY + innerHeight >= scrollHeight - 2;
+    const readingLine = bar.offsetHeight + 1;
+    const tops = sections.map(
+      (section) => section?.getBoundingClientRect().top ?? 0,
+    );
+    // The last section is read when its end is in view, not at the top.
+    const bottom = sections.at(-1)?.getBoundingClientRect().bottom ?? 0;
+    const lastEnd = bottom - innerHeight + readingLine;
+
+    const active = findActiveHeading(tops, readingLine, isPageEnd);
+    const progress = getReadingProgress(tops, lastEnd, readingLine, isPageEnd);
+    links.forEach((link, index) => {
+      link.style.setProperty('--read', String(progress[index]));
+      link.toggleAttribute('data-shown', index === Math.max(0, active));
+      if (index === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  /** Shows only the current name when they do not all fit. */
+  const fit = () => {
+    if (!bar || !list) return;
+    bar.removeAttribute('data-compact');
+    bar.toggleAttribute('data-compact', list.scrollWidth > list.clientWidth);
+    update();
+  };
+
+  let isScheduled = false;
+  const schedule = () => {
+    if (isScheduled) return;
+    isScheduled = true;
+    requestAnimationFrame(() => {
+      isScheduled = false;
+      update();
+    });
+  };
+
+  if (bar) {
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', fit);
+    document.fonts.ready.then(fit);
+    fit();
+  }
+</script>

@@ -1,0 +1,65 @@
+.i-main {
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+}
+
+.i-main h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: -0.04em;
+}
+
+.i-main > p {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.i-list {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.i-list svg {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.i-list a {
+  display: block;
+  text-decoration: none;
+}
+
+.i-list a:hover svg {
+  border-color: var(--ink);
+}
+
+.i-list a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.i-list h2 {
+  margin-block: 1.25rem 0.75rem;
+  font-size: 1.75rem;
+}
+
+.i-list p + p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.i-list strong {
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .i-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,364 @@
+/* Concept C: the parts of the note stand side by side, like books. */
+:root {
+  --spine: 4.25rem;
+}
+
+.c-panel {
+  padding: 2rem var(--gutter) 3rem;
+}
+
+.c-spine {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: 0.75rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.c-spine span:first-child {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.c-spine:hover {
+  background: var(--line);
+}
+
+.c-spine[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.c-spine:focus-visible {
+  outline-offset: -5px;
+}
+
+.c-spine[aria-expanded='true']:focus-visible {
+  outline-color: var(--bg);
+}
+
+.cs-js .c-book:not(.c-opened) .c-panel {
+  display: none;
+}
+
+.c-panel h1 {
+  max-width: 17em;
+  font-family: var(--serif);
+  font-size: clamp(2.125rem, 4.7vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.c-panel h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.c-panel h3 {
+  max-width: 22em;
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+}
+
+.c-panel h2 + h3 {
+  margin-top: 1.25rem;
+}
+
+.c-panel h3.c-heading {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.c-panel h4 {
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+}
+
+.c-front {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+
+.c-front > p {
+  max-width: 40rem;
+  font-size: 1.125rem;
+}
+
+.c-spread {
+  display: grid;
+  gap: 2rem clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.c-block {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ink);
+}
+
+.c-block > .cs-prose {
+  margin-top: 1rem;
+}
+
+/* Pick one: buttons are added by the script; without it, all items show. */
+.c-pick {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.c-items {
+  max-width: 38rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.c-items li + li {
+  margin-top: 1.25rem;
+}
+
+.cs-js .c-items li:not(.c-picked) {
+  display: none;
+}
+
+.cs-js .c-items li {
+  margin: 0;
+}
+
+.cs-js .c-items li > strong:first-child {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.c-choices {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.c-choices button {
+  padding: 1.1rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.c-choices button:hover {
+  background: var(--surface);
+}
+
+.c-choices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.c-map {
+  position: relative;
+}
+
+.c-map button {
+  position: absolute;
+  border: 2px solid transparent;
+}
+
+.c-map button:hover {
+  border-color: #5f6670;
+}
+
+.c-map button:focus-visible {
+  outline-color: #111418;
+}
+
+.c-map button[aria-pressed='true'] {
+  border-color: #111418;
+}
+
+.c-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.c-steps button {
+  padding: 0.5rem 0.9rem;
+  font-family: var(--sans);
+}
+
+.c-steps button:hover {
+  background: var(--surface);
+}
+
+.c-quote {
+  margin-block: 3.5rem;
+  padding-block: 2.5rem;
+  border-block: 1px solid var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.c-quote p {
+  max-width: 28em;
+}
+
+.c-quote span {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.c-shots {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+
+.c-lead {
+  max-width: 34em;
+  margin-top: 2.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.45;
+}
+
+.c-sources {
+  margin-block: 2rem 3rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.c-sources li {
+  max-width: 48rem;
+  padding: 0.75rem 0 0.75rem 0.5rem;
+}
+
+.c-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding: 1.5rem;
+  border: 1px solid var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.c-next:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:root:not(.cs-js) .c-next {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .c-map button[aria-pressed='true'] {
+    border-width: 4px;
+  }
+
+  .c-front {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .cs-js .c-shelf {
+    --open: calc(100vw - var(--spine) * 6);
+    display: flex;
+    height: calc(100svh - var(--header));
+    min-height: 30rem;
+    overflow: hidden;
+  }
+
+  .cs-js .c-book {
+    display: flex;
+    flex: none;
+    width: var(--spine);
+    overflow: hidden;
+    transition: width 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .cs-js .c-book.c-opened {
+    width: calc(var(--spine) + var(--open));
+  }
+
+  .cs-js .c-spine {
+    flex: none;
+    flex-direction: column;
+    width: var(--spine);
+    padding: 1.25rem 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .cs-js .c-spine span:last-child {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  /* Fixed width: the text does not reflow while the book opens. */
+  .cs-js .c-book .c-panel,
+  .cs-js .c-book:not(.c-opened) .c-panel {
+    display: block;
+    flex: none;
+    width: var(--open);
+    padding: clamp(2rem, 4vw, 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    transition: visibility 0s 0.55s;
+  }
+
+  .cs-js .c-book.c-opened .c-panel {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .c-panel:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .c-spread,
+  .c-pick {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .c-pick-map {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-shelf * {
+    transition: none !important;
+  }
+}

@@ -3,17 +3,23 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import AuthorCard from '../../components/AuthorCard.astro';
 import Callout from '../../components/Callout.astro';
+import CaptureStack from '../../components/CaptureStack.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
+import Columns from '../../components/Columns.astro';
 import Comparison from '../../components/Comparison.astro';
 import Figure from '../../components/Figure.astro';
 import PostMeta from '../../components/PostMeta.astro';
+import QuoteSource from '../../components/QuoteSource.astro';
+import ReadingBar from '../../components/ReadingBar.astro';
 import ScrollableTable from '../../components/ScrollableTable.astro';
+import Split from '../../components/Split.astro';
+import Steps from '../../components/Steps.astro';
 import Summary from '../../components/Summary.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
 import { AUTHOR } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getHeroImage } from '../../lib/hero-image';
 import { selectPosts } from '../../lib/posts';
+import { splitTitle } from '../../lib/split-title';
 
 export async function getStaticPaths() {
   const posts = selectPosts(await getCollection('blog'), {
@@ -25,8 +31,13 @@ export async function getStaticPaths() {
 /** Available in every note without importing them. */
 const components = {
   Callout,
+  CaptureStack,
+  Columns,
   Comparison,
   Figure,
+  QuoteSource,
+  Split,
+  Steps,
   Summary,
   pre: CodeBlock,
   table: ScrollableTable,
@@ -35,14 +46,44 @@ const components = {
 const { post } = Astro.props;
 const { title, description, heroImage, heroAlt = '' } = post.data;
 const { Content, headings } = await render(post);
-const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const sections = headings.filter(({ depth }) => depth === 2);
+const { main, rest } = splitTitle(title);
+/** Longer titles would take most of the screen at the largest size. */
+const isLongTitle = main.length > 40;
 const heroSource = await getHeroImage(post.filePath ?? '', heroImage);
 const hero = heroSource && { src: heroSource, alt: heroAlt };
 ---
 
-<BaseLayout title={title} description={description} type="article" image={hero}>
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  image={hero}
+  fullWidth
+>
+  {sections.length > 0 && <ReadingBar sections={sections} />}
   <article>
-    <header>
+    <header class="mx-auto max-w-[1120px] px-6 pt-10 pb-8 lg:pt-16 lg:pb-10">
+      <h1 class="font-serif font-semibold wrap-anywhere">
+        <span
+          class:list={[
+            'block tracking-[-0.05em]',
+            isLongTitle
+              ? 'text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.08]'
+              : 'text-[clamp(2.75rem,6vw,5.5rem)] leading-none',
+          ]}
+        >
+          {main}
+        </span>
+        {rest && (
+          <span class="mt-6 block max-w-[26em] text-[clamp(1.2rem,1.9vw,1.75rem)] leading-tight font-normal tracking-tight text-balance">
+            {rest}
+          </span>
+        )}
+      </h1>
+      <div class="mt-8 lg:mt-12">
+        <PostMeta post={post} author={AUTHOR.name} />
+      </div>
       {hero && (
         <Image
           {...hero}
@@ -50,29 +91,15 @@ const hero = heroSource && { src: heroSource, alt: heroAlt };
           sizes="(min-width: 1120px) 1072px, calc(100vw - 48px)"
           loading="eager"
           fetchpriority="high"
-          class="border-line mb-8 max-h-[440px] w-full border object-cover"
+          class="border-line mt-8 max-h-[440px] w-full border object-cover"
         />
       )}
-      <h1 class="mb-5 font-serif text-[clamp(2rem,4vw,3.25rem)] leading-[1.15] tracking-tight wrap-anywhere">
-        {title}
-      </h1>
-      <div class="border-line border-b pb-6">
-        <PostMeta post={post} author={AUTHOR.name} />
-      </div>
     </header>
-    <div
-      class:list={[
-        'my-12 grid grid-cols-1 items-start gap-x-16 gap-y-10',
-        sections.length > 0 && 'lg:grid-cols-[220px_minmax(0,1fr)]',
-      ]}
-    >
-      {sections.length > 0 && <TableOfContents headings={sections} />}
-      <div class="max-w-note min-w-0">
-        <div class="note">
-          <Content components={components} />
-        </div>
-        <AuthorCard />
-      </div>
+    <div class="note">
+      <Content components={components} />
+    </div>
+    <div class="max-w-note mx-auto mb-16 w-[calc(100%-3rem)]">
+      <AuthorCard />
     </div>
   </article>
 </BaseLayout>

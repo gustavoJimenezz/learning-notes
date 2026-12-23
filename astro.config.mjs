@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 import { appDomain } from './src/config/app-domain.ts';
 import { checkCaptures } from './src/plugins/check-captures.ts';
+import { wrapSections } from './src/plugins/wrap-sections.ts';
 
 export default defineConfig({
   output: 'static',
@@ -11,7 +12,10 @@ export default defineConfig({
   prerenderConflictBehavior: 'error',
   integrations: [appDomain(), mdx()],
   markdown: {
-    processor: satteri({ mdastPlugins: [checkCaptures] }),
+    processor: satteri({
+      mdastPlugins: [checkCaptures],
+      hastPlugins: [wrapSections],
+    }),
     shikiConfig: {
       themes: {
         light: 'github-light-high-contrast',
