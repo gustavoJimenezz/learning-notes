@@ -63,37 +63,44 @@ const hero = heroSource && { src: heroSource, alt: heroAlt };
 >
   {sections.length > 0 && <ReadingBar sections={sections} />}
   <article>
-    <header class="mx-auto max-w-[1120px] px-6 pt-10 pb-8 lg:pt-16 lg:pb-10">
-      <h1 class="font-serif font-semibold wrap-anywhere">
-        <span
-          class:list={[
-            'block tracking-[-0.05em]',
-            isLongTitle
-              ? 'text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.08]'
-              : 'text-[clamp(2.75rem,6vw,5.5rem)] leading-none',
-          ]}
-        >
-          {main}
-        </span>
-        {rest && (
-          <span class="mt-6 block max-w-[26em] text-[clamp(1.2rem,1.9vw,1.75rem)] leading-tight font-normal tracking-tight text-balance">
-            {rest}
-          </span>
-        )}
-      </h1>
-      <div class="mt-8 lg:mt-12">
-        <PostMeta post={post} author={AUTHOR.name} />
-      </div>
+    <header class:list={[hero && 'note-cover border-line mb-12 border-b']}>
       {hero && (
         <Image
           {...hero}
-          widths={[640, 1072, 2144]}
-          sizes="(min-width: 1120px) 1072px, calc(100vw - 48px)"
+          widths={[640, 1344, 1920]}
+          sizes="100vw"
           loading="eager"
           fetchpriority="high"
-          class="border-line mt-8 max-h-[440px] w-full border object-cover"
         />
       )}
+      <div
+        class:list={[
+          'mx-auto max-w-[1120px] px-6 pt-10 pb-8 lg:pt-16 lg:pb-10',
+          hero && 'lg:pt-20 lg:pb-20',
+        ]}
+      >
+        <h1 class="font-serif font-semibold wrap-anywhere">
+          <span
+            class:list={[
+              'block tracking-[-0.05em]',
+              hero && 'lg:max-w-[7.5em]',
+              isLongTitle
+                ? 'text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.08]'
+                : 'text-[clamp(2.75rem,6vw,5.5rem)] leading-none',
+            ]}
+          >
+            {main}
+          </span>
+          {rest && (
+            <span class="mt-6 block max-w-[26em] text-[clamp(1.2rem,1.9vw,1.75rem)] leading-tight font-normal tracking-tight text-balance">
+              {rest}
+            </span>
+          )}
+        </h1>
+        <div class:list={['mt-8 lg:mt-12', hero && 'lg:max-w-[34rem]']}>
+          <PostMeta post={post} author={AUTHOR.name} />
+        </div>
+      </div>
     </header>
     <div class="note">
       <Content components={components} />

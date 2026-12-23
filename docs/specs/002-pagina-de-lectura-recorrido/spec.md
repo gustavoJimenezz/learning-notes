@@ -33,7 +33,7 @@ También reemplaza dos partes de `elements/web_estructure.md`, que no se modific
 
 ### Apertura
 - RF-1: CUANDO un visitante abre una nota, EL SISTEMA muestra el título en tamaño destacado. DONDE el título contenga dos puntos seguidos de un espacio, muestra lo que va después de los primeros como subtítulo, sin cambiar el texto.
-- RF-2: EL SISTEMA muestra en la apertura, en este orden, el título, los datos de la nota (001/RF-5), la imagen de portada si existe y el resumen si existe.
+- RF-2: EL SISTEMA muestra en la apertura, en este orden, el título, los datos de la nota (001/RF-5) y el resumen si existe. DONDE la nota tenga imagen de portada, la muestra a todo el ancho detrás del título y los datos, sin que dificulte leerlos en ningún tema.
 
 ### Barra de lectura
 - RF-3: DONDE una nota tenga secciones (`##`), EL SISTEMA muestra una barra con un enlace a cada una, en el orden de la nota.

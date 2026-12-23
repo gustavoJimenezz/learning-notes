@@ -234,6 +234,41 @@
     }
   }
 
+  /* Cover: a light illustration behind the title. The veil keeps the text
+     readable, and the dark theme inverts the drawing over its own background. */
+  .note-cover {
+    @apply bg-bg relative isolate overflow-hidden;
+
+    > img {
+      @apply absolute inset-0 -z-20 size-full object-cover object-right;
+    }
+
+    &::after {
+      content: '';
+      @apply bg-bg/85 absolute inset-0 -z-10 lg:bg-transparent;
+    }
+
+    @media (min-width: 64rem) {
+      &::after {
+        background-image: linear-gradient(
+          to right,
+          color-mix(in srgb, var(--color-bg) 88%, transparent) 40%,
+          transparent 65%
+        );
+      }
+    }
+  }
+
+  :root[data-theme='dark'] .note-cover > img {
+    @apply mix-blend-screen hue-rotate-180 invert;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .note-cover > img {
+      @apply mix-blend-screen hue-rotate-180 invert;
+    }
+  }
+
   /* Text beside a capture. */
   .note-text > :first-child {
     @apply mt-0;

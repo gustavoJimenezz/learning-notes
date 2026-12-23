@@ -40,7 +40,7 @@ Sin cambios: `Figure`, `Comparison`, `Callout`, `CodeBlock`, `ScrollableTable`, 
 cabecera del sitio
 barra de lectura (fija arriba)          solo si hay secciones
 article
-  header: título, subtítulo, datos, portada
+  header: título, subtítulo y datos, con la portada detrás
   .note
     resumen
     section[data-section="contexto"]      h2 + contenido
@@ -140,6 +140,7 @@ En `Columns` y `Steps`, si un elemento empieza con texto en negrita, ese texto s
 | D7 | Animaciones con CSS, según el desplazamiento | Sin JavaScript, y si falta soporte el contenido se ve igual. | Observadores en JavaScript o una librería. |
 | D8 | Fondo invertido redefiniendo los tokens dentro de la sección | Los componentes se adaptan sin variantes. | Clases distintas para cada componente. |
 | D9 | Dejar `conceptos-de-schema/` al alcance de Tailwind | Hoy no agrega nada al CSS del sitio *(comprobado)*. Si se edita, una palabra como `transform` en un script sí agregaría una clase. | Excluir la carpeta en `global.css`: hoy no hace falta. |
+| D10 | Portada como fondo de la apertura, con un velo del color de fondo; en el tema oscuro se invierte | Una sola imagen sirve para los dos temas y el texto conserva el contraste. Pide ilustraciones de fondo claro: una foto se vería en negativo. | Dos imágenes por nota, o la portada debajo de los datos. |
 
 **Fondo invertido:**
 | Token | Tema claro | Tema oscuro |

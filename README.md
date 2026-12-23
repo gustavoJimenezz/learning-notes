@@ -79,6 +79,7 @@ Resumen destacado, sin título.
 - Las imágenes van en `src/assets/blog/<nombre-de-la-nota>/` y siempre llevan texto alternativo.
 - `Summary`, `Figure`, `Comparison` y `Callout` se usan sin importarlos.
 - Cada `##` se presenta como una sección a todo el ancho y aparece en la barra superior.
+- La portada es opcional: `heroImage` (ruta a la imagen) y `heroAlt` (texto alternativo). Va detrás del título y se invierte en el tema oscuro, así que conviene una ilustración de fondo claro con la izquierda despejada.
 - Si el título lleva dos puntos, lo que va después se muestra como subtítulo.
 - Quita `draft: true` para publicarla.
 
