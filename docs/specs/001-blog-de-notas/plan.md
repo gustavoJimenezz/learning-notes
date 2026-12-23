@@ -12,7 +12,6 @@ Lo marcado como *(probado)* se comprobó en un proyecto desechable con Astro 7.5
 | `src/content.config.ts` | Declara la colección `blog` y conecta el esquema. | RF-20, RF-21 |
 | `src/lib/post-schema.ts` | Esquema Zod estricto de los datos de una nota. | RF-20, RF-21 |
 | `src/lib/posts.ts` | Excluye borradores y ordena por fecha descendente y luego por título. | RF-2, RF-23 |
-| `src/lib/reading-time.ts` | Calcula los minutos de lectura a partir del texto. | RF-2, RF-5 |
 | `src/lib/format-date.ts` | Fecha en español, siempre en UTC para que no se corra un día. | RF-2, RF-5 |
 | `src/lib/sections.ts` | Comprueba el orden de las secciones conocidas de una nota. | RF-6 |
 | `src/lib/hero-image.ts` | Busca la imagen de portada; si falta, avisa y devuelve vacío. | RF-5, RF-14, RF-22 |
@@ -58,7 +57,7 @@ Lo marcado como *(probado)* se comprobó en un proyecto desechable con Astro 7.5
 
 Cualquier otro campo se rechaza, para detectar erratas. Las reglas también valen para los borradores.
 
-**Datos derivados, no escritos a mano:** dirección (`id`, del nombre del archivo), tiempo de lectura e índice de títulos.
+**Datos derivados, no escritos a mano:** dirección (`id`, del nombre del archivo) e índice de títulos.
 
 ### Sitio y autor (`site.ts`)
 - **Sitio:** nombre, frase de presentación, imagen general para compartir y categorías.
@@ -124,7 +123,7 @@ La preferencia se guarda en `localStorage` con la clave `theme` y los valores `l
 | D2 | `heroImage` como texto, resuelto en `hero-image.ts` | El tipo de imagen nativo del esquema falla si falta el archivo. | Tipo `image()` de Astro. |
 | D3 | `prerenderConflictBehavior: "error"` | Es la opción nativa que convierte el duplicado en error *(probado)*. | Comprobación propia: más código para lo mismo. |
 | D4 | Sätteri, el procesador de Markdown de Astro 7 | Es el predeterminado y admite el plugin de D1 *(probado)*. | Plugins remark: exigen otro procesador y otra dependencia. |
-| D5 | Tiempo de lectura calculado | No se desactualiza al editar la nota. | Campo `readingTime` escrito a mano. |
+| D5 | Sin tiempo de lectura | Decisión del autor tras verlo publicado. | Calcularlo en el build, como se hizo primero. |
 | D6 | Orden de secciones verificado en los tests | Las notas reales se revisan antes de publicar sin alterar el texto del autor. | Reordenar durante el build: cambios difíciles de prever. |
 | D7 | Temas con variables CSS y un script mínimo en la cabecera | Evita el parpadeo y funciona sin JavaScript según el dispositivo. | Dos hojas de estilo o un framework de UI. |
 | D8 | Scripts nativos para tema, copiar e índice | Son tres interacciones pequeñas; no hacen falta directivas `client:*`. | React, Vue o similar. |
@@ -154,7 +153,7 @@ Al probar la instalación, `npm audit` informó de 6 vulnerabilidades (4 moderad
 
 | Nivel | Qué comprueba | RF |
 | :--- | :--- | :--- |
-| Unitario (Vitest) | Esquema, orden y borradores, tiempo de lectura, fechas, orden de secciones, imagen de portada y `APP_DOMAIN`. | RF-2, RF-5, RF-6, RF-14, RF-20, RF-21, RF-22, RF-23 |
+| Unitario (Vitest) | Esquema, orden y borradores, fechas, orden de secciones, imagen de portada y `APP_DOMAIN`. | RF-2, RF-5, RF-6, RF-14, RF-20, RF-21, RF-22, RF-23 |
 | Componentes (Vitest y Container API de Astro) | Listado vacío, elementos opcionales ausentes, índice, tarjeta de autor, metadatos, cabecera y pie. | RF-1, RF-4, RF-5, RF-7, RF-9, RF-13, RF-14, RF-15 |
 | Lógica de navegador (Vitest con dobles) | Tema inicial, cambio, almacenamiento bloqueado y copia correcta o fallida. | RF-11, RF-12, RF-16, RF-17, RF-18 |
 | Build con notas de prueba | Sitio válido, nota breve, borrador ausente, captura inexistente, dato inválido y dirección duplicada. | RF-3, RF-7, RF-8, RF-19, RF-21, RF-22, RF-23, RF-24 |
@@ -170,7 +169,7 @@ Al probar la instalación, `npm audit` informó de 6 vulnerabilidades (4 moderad
 | RF | Dónde se resuelve | Cómo se verifica |
 | :--- | :--- | :--- |
 | RF-1 | `index.astro`, `AuthorIntro`, `site.ts` | Componentes, manual |
-| RF-2 | `posts.ts`, `PostCard`, `reading-time.ts`, `format-date.ts` | Unitario |
+| RF-2 | `posts.ts`, `PostCard`, `format-date.ts` | Unitario |
 | RF-3 | `PostCard`, `notas/[id].astro` | Build |
 | RF-4 | `index.astro` | Componentes |
 | RF-5 | `notas/[id].astro`, `PostMeta`, `hero-image.ts` | Unitario, componentes |

@@ -1,9 +1,21 @@
 <button
   type="button"
   data-theme-toggle
-  class="border-muted hover:bg-surface cursor-pointer border px-3 py-2 text-sm noscript:hidden"
+  aria-label="Cambiar tema"
+  title="Cambiar tema"
+  class="border-muted hover:bg-surface grid size-11 shrink-0 cursor-pointer place-items-center border noscript:hidden"
 >
-  Cambiar tema
+  <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+    <circle
+      cx="12"
+      cy="12"
+      r="9"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    ></circle>
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+  </svg>
 </button>
 
 <script>

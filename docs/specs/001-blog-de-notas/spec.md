@@ -20,12 +20,12 @@ Lo que aprendo al construir software queda disperso en borradores y capturas. Es
 
 ### Portada
 - RF-1: CUANDO un visitante abre la portada, EL SISTEMA muestra el nombre y la presentación del autor, una frase que presenta el blog y, si están definidos, su rol y enlaces a sus perfiles profesionales.
-- RF-2: CUANDO un visitante abre la portada, EL SISTEMA lista todas las notas publicadas, de la más nueva a la más antigua, con título, descripción, fecha, categoría, etiquetas y tiempo de lectura.
+- RF-2: CUANDO un visitante abre la portada, EL SISTEMA lista todas las notas publicadas, de la más nueva a la más antigua, con título, descripción, fecha, categoría y etiquetas.
 - RF-3: CUANDO el visitante elige una nota del listado, EL SISTEMA abre su página de lectura.
 - RF-4: SI no hay notas publicadas, ENTONCES EL SISTEMA muestra un mensaje que lo indica en lugar del listado.
 
 ### Página de lectura
-- RF-5: CUANDO un visitante abre una nota, EL SISTEMA muestra título, autor, fecha, tiempo de lectura, categoría, etiquetas y, si existe, la imagen de portada.
+- RF-5: CUANDO un visitante abre una nota, EL SISTEMA muestra título, autor, fecha, categoría, etiquetas y, si existe, la imagen de portada.
 - RF-6: EL SISTEMA presenta las secciones que tenga la nota en este orden: resumen, Contexto, Evidencias y notas, Conclusiones y Bibliografía. El resumen aparece destacado y sin título.
 - RF-7: DONDE una nota no incluya una sección o un elemento opcional, EL SISTEMA lo omite sin dejar títulos ni huecos vacíos.
 - RF-8: EL SISTEMA admite en las notas subsecciones, listas, citas, código, capturas con pie de foto y comparativas de capturas (antes/después).

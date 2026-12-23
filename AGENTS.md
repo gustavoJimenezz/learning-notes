@@ -23,7 +23,7 @@ Gestor de paquetes: `npm`.
 
 **Contenido**
 - Esquemas Zod estrictos en `src/content.config.ts`.
-- Frontmatter en `camelCase`: `title`, `description`, `pubDate`, `updatedDate`, `category`, `tags`, `draft`. El tiempo de lectura se calcula en el build; no se escribe a mano.
+- Frontmatter en `camelCase`: `title`, `description`, `pubDate`, `updatedDate`, `category`, `tags`, `draft`.
 - Fechas con `z.coerce.date()`; borradores con `draft: z.boolean().default(false)`, excluidos de lo publicado.
 - Cuerpo en Markdown estándar. Para notas destacadas y capturas con pie de foto, componentes reutilizables (`<Callout>`, `<Figure>`) en lugar de HTML crudo, sin anidarlos innecesariamente.
 

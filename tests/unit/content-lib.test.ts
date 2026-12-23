@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatDate } from '../../src/lib/format-date';
 import { getHeroImage } from '../../src/lib/hero-image';
 import { selectPosts } from '../../src/lib/posts';
-import { getReadingTime } from '../../src/lib/reading-time';
 import { findMisplacedSections } from '../../src/lib/sections';
 
 afterEach(() => vi.restoreAllMocks());
@@ -31,20 +30,6 @@ describe('selectPosts', () => {
     expect(titles(selectPosts(posts, { includeDrafts: true }))).toContain(
       'Borrador',
     );
-  });
-});
-
-describe('getReadingTime', () => {
-  it('never returns less than a minute', () => {
-    expect(getReadingTime('')).toBe(1);
-    expect(getReadingTime('palabra '.repeat(200))).toBe(1);
-    expect(getReadingTime('palabra '.repeat(201))).toBe(2);
-  });
-
-  it('ignores imports, tags and link addresses', () => {
-    const noise =
-      'import A from "./a";\n<Figure caption="uno dos">\n[enlace](https://example.com/a-b)\n';
-    expect(getReadingTime(noise + 'palabra '.repeat(199))).toBe(1);
   });
 });
 

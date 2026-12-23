@@ -1,5 +1,5 @@
 ---
-title: 'SDD sobre TDD con Claude: diseñar y desplegar una web POS de inventario sin perder el control del codebase'
+title: 'Spec-Driven Development en la práctica: diseñar y desplegar una web de sistema de gestión comercial sin perder el control del codebase'
 description: Cómo usé SDD y requisitos EARS sobre mi base de TDD para llevar un punto de venta de escritorio a la web con Claude, sin perder el control del código.
 pubDate: 2026-12-21
 category: Desarrollo con IA
@@ -10,17 +10,15 @@ heroAlt: Ilustración de líneas con diagramas de flujo, una caja registradora, 
 
 <Summary>
 
-Investigué SDD y requisitos EARS para estructurar el trabajo con Claude sobre mi base TDD, sin asumir una jerarquía rígida de madurez. Lo apliqué al diseño, flujo de caja/stock y despliegue de una web app para kiosco, logrando specs verificables antes de codear.
+Puse a prueba SDD y requisitos EARS con Claude sobre mi base TDD. Los apliqué al diseño y despliegue de un sistema de gestión comercial web, logrando specs verificables antes de codear.
 
 </Summary>
 
 ## Contexto
 
-Siempre prioricé la planificación antes de tirar líneas de código y **TDD** es mi red de seguridad habitual. Al sumar a **Claude** al flujo, seguía manejando esa misma dinámica intuitiva, pero tenía una noción algo vaga de **SDD (Spec-Driven Development)**.
+Siempre planifiqué antes de codear, con **TDD** como red de seguridad. Al sumar a **Claude** seguía esa misma intuición, pero quería bajar a tierra **SDD (Spec-Driven Development)** y la notación **EARS** (_Easy Approach to Requirements Syntax_) sin caer en teoría de manual.
 
-Para bajarlo a tierra, dediqué un bloque a leer documentación y ver material sobre cómo formalizar especificaciones —especialmente usando el patrón **EARS** (_Easy Approach to Requirements Syntax_)— y entender que no existe un "nivel óptimo" universal de SDD. Cada enfoque varía en costo de mantenimiento y fricción, por lo que **la elección correcta depende del tamaño, criticidad y ciclo de vida del codebase**, no de una escalera teórica de madurez.
-
-El objetivo de esta **prueba de concepto** fue aplicar esa teoría en un caso real de evolución de software: la **refactorización de un sistema de gestión comercial y punto de venta (POS)** "mi-comercio" que originalmente nació como aplicación de escritorio. Dado que el backend ya implementaba **arquitectura hexagonal** y contaba con _endpoints_ probados y operativos, migrar la capa de infraestructura para exponerlo como servicio web resultó una decisión natural. Con el núcleo ya validado, decidí construir el nuevo _frontend_ —interfaz de inventario, control de stock, módulo de caja (ventas y márgenes) y despliegue web— bajo **SDD + EARS**, usando specs claras como contrato previo antes de pasar al ciclo _Red-Green-Refactor_ de TDD.
+Para probarlo en serio usé "mi-comercio", un **sistema de gestión comercial** que originalmente era una **app de escritorio corriendo como servicio local** y que evolucioné a web. Como el backend ya tenía **arquitectura hexagonal** y _endpoints_ probados, exponerlo como servicio web fue directo. El foco estuvo en construir el nuevo _frontend_ (inventario, stock, caja y márgenes) y el despliegue usando **SDD + EARS** como contrato previo.
 
 ## Evidencias y notas
 
@@ -83,7 +81,7 @@ El ciclo de vida de desarrollo de software (**SDLC**) nativo de IA transforma lo
 
 Arranqué con el template de `nschurmann/hola-ai` (el que compartió MoureDev), pero al llevarlo a un frontend SPA de punto de venta y gestión comercial (React 18, TypeScript `strict`, Vite y Zustand) hablando con FastAPI bajo `/api`, el copy-paste no alcanzó. El backend ya tenía arquitectura hexagonal y endpoints probados, así que el trabajo real fue atar los prompts a lo que sí dolía en producción: montos en `string` con `HALF_UP`, cookies `httpOnly`, atajos `F1-F12`, fronteras por `index.ts` y el contrato de `backend/docs/architecture/API-CONTRACT.md`.
 
-Primero cerré `docs/constitution.md` para el frontend. Me interesaba que funcionara como un límite duro y no como decoración: stack cerrado, modo _spec-anchored_, nada de inventar endpoints fuera del contrato, `shared/` sin importar `features/`, cálculo decimal sin `parseFloat` y una regla de verificación explícita (`npm run typecheck` y `npm run build` en verde, más recorrido manual). De ahí bajé a `AGENTS.md` con los comandos desde `frontend/`, convenciones de archivos y `[NECESITA ACLARACIÓN]` donde todavía faltaba definir herramientas como ESLint o Prettier. Con esa base armé el circuito de specs (`docs/specs/NNN-*/`) —entrevista EARS, revisión QA contra contrato, `plan.md`, `tasks.md` en bloques chicos, implementación con freno por tarea, tabla de validación y cambio primero en la spec—.
+Primero cerré `docs/constitution.md` para el frontend. Me interesaba que funcionara como un límite duro y no como decoración: stack cerrado, modo _spec-anchored_, nada de inventar endpoints fuera del contrato, `shared/` sin importar `features/`, cálculo decimal sin `parseFloat` y una regla de verificación explícita (`npm run typecheck` y `npm run build` en verde, más recorrido manual). De ahí bajé a `AGENTS.md` con los comandos desde `frontend/`, convenciones de archivos y `[NECESITA ACLARACIÓN]` donde todavía faltaba definir herramientas. Con esa base armé el circuito de specs (`docs/specs/NNN-*/`) —entrevista EARS, revisión QA contra contrato, `plan.md`, `tasks.md` en bloques chicos, implementación con freno por tarea, tabla de validación y cambio primero en la spec—.
 
 <Figure caption="Árbol de documentación y carpetas docs/specs/NNN-*/ adaptadas al frontend.">
 
@@ -112,21 +110,23 @@ En la práctica, el bucle me sirvió más como guardia de alcance que como magia
 
 Cuando el flujo ya estaba asentado, usé la misma lógica para planear el deploy. Reordené el repo para separar el proxy de desarrollo (Vite hacia `:8000`) del empaquetado final (FastAPI sirviendo `dist/`, migraciones con `alembic` y base en `docker compose`), y abrí specs para variables de entorno, CORS, cookies `httpOnly` y orden de arranque antes de tocar scripts.
 
-> "Las especificaciones solo mantienen su valor operativo cuando el costo de ignorarlas es mayor que el de actualizarlas antes del código." <QuoteSource>— Nota de trabajo, SDD Frontend PoC (2026)</QuoteSource>
 
 Si me quedo con dos aprendizajes de este tramo: primero, que la ganancia real de SDD está en los frenos mecánicos (`API-CONTRACT.md` y la constitución) y no en redactar más Markdown; segundo, que separar checks automáticos de una revisión manual por RF te ahorra confiar a ciegas en caja, redondeos y foco.
 
 ## Conclusiones
 
-Dedicarse a escribir una buena especificación previa antes de codear con IA tiene un valor real, y no es casualidad que hoy sea una de las preguntas que más se repiten entre colegas: cómo estructurar un banco de memoria, cómo redactar un documento de diseño útil para un agente o cuánto detalle hace falta antes de arrancar. Sin embargo, después de bajarlo a tierra, tengo bastante claro que el término _Spec-Driven Development_ todavía está verde y ya empezó a diluirse; escucho a mucha gente llamar «spec» a lo que en realidad es un _prompt_ un poco más largo.
+Escribir una buena especificación previa antes de codear con IA tiene valor real, y hoy todos nos preguntamos lo mismo: cuánto detalle hace falta o cómo estructurar un documento útil para un agente. Pero tras bajarlo a tierra, tengo claro que _Spec-Driven Development_ todavía está verde y ya empezó a diluirse: muchos llaman «spec» a lo que en realidad es un _prompt_ un poco más largo.
 
 <Columns>
 
-Lo que todavía no me cierra del todo son los enfoques más pesados que intentan replicar nuestros flujos tradicionales de forma demasiado literal y terminan escupiendo montañas de archivos. A veces siento que caemos en una especie de _Verschlimmbesserung_ —esa palabra alemana para cuando empeorás algo intentando mejorarlo—. Si uno no tiene cuidado, SDD puede arrastrar tres problemas muy conocidos: una planificación excesiva al estilo cascada justo cuando menos entendés el problema (lo que empuja a la IA a rellenar vacíos con sobreingeniería), un desarrollo por capas horizontales que te deja sin nada usable hasta el final, y revisiones eternas de miles de líneas generadas que, si no las leés en serio, hacen que el código deje de ser tuyo.
+Lo que no me cierra son los enfoques pesados que replican procesos tradicionales y terminan escupiendo montañas de archivos —un caso claro de empeorar algo intentando mejorarlo—. Si te descuidás, SDD arrastra tres viejos problemas: cascada excesiva cuando menos entendés el problema (sobreingeniería), desarrollo por capas sin nada usable hasta el final y revisiones eternas de código que deja de ser tuyo.
 
-Aun así, no voy a dejar de usarlo. En esta primera experiencia los resultados fueron buenos y el marco me sirvió para ordenar el trabajo sin perder el control del repositorio. Lo que sí quiero ajustar para las próximas iteraciones es cómo lo combino con prácticas más ágiles: menos burocracia por adelantado y más ciclos cortos guiados por pruebas. La dinámica que más me convence es tratar a la IA como el _driver_ que escribe rápido en pasos chicos, mientras yo sigo en el rol de _navigator_ decidiendo qué construir, qué descartar y cuándo refactorizar.
+Aun así, voy a seguir usándolo: los resultados fueron buenos y me ordenó el repositorio. Para las próximas iteraciones quiero bajar la burocracia por adelantado y sumar ciclos cortos guiados por pruebas. La dinámica que más me convence es la IA como _driver_ escribiendo en pasos chicos, mientras yo sigo como _navigator_ decidiendo qué construir, qué descartar y cuándo refactorizar.
 
 </Columns>
+
+> "Definir bien un problema es tener la mitad de la solución." <QuoteSource>— Charles Kettering (adaptado de "A problem well stated is a problem half solved")</QuoteSource>
+
 
 ## Bibliografía
 

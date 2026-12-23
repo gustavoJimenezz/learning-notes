@@ -10,8 +10,7 @@ export const CATEGORIES = ['Desarrollo con IA'] as const;
 
 export const SITE = {
   name: 'Notas técnicas',
-  tagline:
-    'Lo que voy aprendiendo al construir software real: decisiones, aciertos, errores y conclusiones honestas.',
+  tagline: 'Lo que voy aprendiendo mientras construyo software.',
 };
 
 export const AUTHOR: {
@@ -22,6 +21,6 @@ export const AUTHOR: {
   profiles: Profile[];
 } = {
   name: 'Gustavo Jimenez Crespo',
-  bio: 'Documento en primera persona lo que investigo, cómo lo aplico en proyectos reales y qué concluyo.',
+  bio: 'Pruebo ideas en proyectos reales y cuento qué funcionó y qué no.',
   profiles: [],
 };

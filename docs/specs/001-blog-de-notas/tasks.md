@@ -12,7 +12,7 @@ Son 5 tareas, en orden de dependencia. Los 30 minutos de límite cuentan la impl
 
 - [x] **T2. Reglas de contenido**
   - Depende de: T1.
-  - Incluye: `site.ts` con datos provisionales identificados como tales, esquema y colección de archivos `.mdx` en `src/content/blog/`, `posts.ts`, `reading-time.ts`, `format-date.ts`, `sections.ts`, `hero-image.ts`, `check-captures.ts` y notas de prueba `.mdx` en `tests/fixtures/`.
+  - Incluye: `site.ts` con datos provisionales identificados como tales, esquema y colección de archivos `.mdx` en `src/content/blog/`, `posts.ts`, `format-date.ts`, `sections.ts`, `hero-image.ts`, `check-captures.ts` y notas de prueba `.mdx` en `tests/fixtures/`.
   - RF: RF-2, RF-5, RF-6, RF-20, RF-21, RF-22, RF-23, RF-24 (la lógica, sin interfaz).
   - Hecho cuando: los tests demuestran que un dato inválido, una captura sin texto alternativo y una dirección duplicada detienen el build indicando el archivo; que una captura inexistente solo avisa; y que los borradores se excluyen y el orden es estable.
 

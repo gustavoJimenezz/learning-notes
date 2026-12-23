@@ -46,7 +46,6 @@ describe('home page', () => {
     for (const text of [
       'Nota de prueba.',
       '10 de enero de 2026',
-      '1 min de lectura',
       CATEGORIES[0],
       'prueba',
     ]) {
@@ -79,6 +78,10 @@ describe('every page', () => {
       const html = await page(valid, path);
       expect(html).toMatch(/<header[\s\S]*href="\/"[\s\S]*<\/header>/);
       expect(html).toMatch(/<header[\s\S]*data-theme-toggle[\s\S]*<\/header>/);
+      // The button only shows an icon, so its name must be in the markup.
+      expect(html).toMatch(
+        /<button[^>]*data-theme-toggle[^>]*aria-label="Cambiar tema"/,
+      );
       expect(html).toMatch(/<footer[\s\S]*<\/footer>/);
     },
   );

@@ -29,7 +29,6 @@ describe('full note', () => {
       'Completa',
       AUTHOR.name,
       '10 de enero de 2026',
-      'min de lectura',
       CATEGORIES[0],
       'completa',
       'alt="Portada de prueba"',

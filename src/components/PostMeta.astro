@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../lib/format-date';
-import { getReadingTime } from '../lib/reading-time';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -20,7 +19,6 @@ const { category, pubDate, tags } = post.data;
         {formatDate(pubDate)}
       </time>
     </li>
-    <li>{getReadingTime(post.body ?? '')} min de lectura</li>
     <li>{category}</li>
   </ul>
   <ul aria-label="Etiquetas" class="flex flex-wrap gap-2">
