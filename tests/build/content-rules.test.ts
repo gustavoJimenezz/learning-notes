@@ -22,14 +22,14 @@ describe('build with valid notes', () => {
   it('publishes notes, but not drafts', () => {
     const { exitCode, outDir, output } = results.valid;
     expect(exitCode, output).toBe(0);
-    expect(existsSync(join(outDir, 'notas/breve/index.html'))).toBe(true);
-    expect(existsSync(join(outDir, 'notas/borrador'))).toBe(false);
+    expect(existsSync(join(outDir, 'notes/breve/index.html'))).toBe(true);
+    expect(existsSync(join(outDir, 'notes/borrador'))).toBe(false);
   });
 
   it('warns about a missing capture and shows its alternative text', async () => {
     const { outDir, output } = results.valid;
     const html = await readFile(
-      join(outDir, 'notas/capturas/index.html'),
+      join(outDir, 'notes/capturas/index.html'),
       'utf8',
     );
     expect(output).toMatch(/capturas\.mdx: image not found: .*no-existe\.png/);

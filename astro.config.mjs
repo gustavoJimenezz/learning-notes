@@ -8,6 +8,8 @@ import { wrapSections } from './src/plugins/wrap-sections.ts';
 
 export default defineConfig({
   output: 'static',
+  // Path of the domain where the server publishes dist/.
+  base: '/learning-notes',
   // Two notes with the same address must stop the build.
   prerenderConflictBehavior: 'error',
   integrations: [appDomain(), mdx()],

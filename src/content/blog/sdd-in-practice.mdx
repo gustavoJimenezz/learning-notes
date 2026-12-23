@@ -4,7 +4,7 @@ description: Cómo usé SDD y requisitos EARS sobre mi base de TDD para llevar u
 pubDate: 2026-12-21
 category: Desarrollo con IA
 tags: [ia, sdd, tdd, claude, pos, deploy]
-heroImage: ../../assets/blog/sdd-sobre-tdd-con-claude/portada-sdd.png
+heroImage: ../../assets/blog/sdd-in-practice/portada-sdd.png
 heroAlt: Ilustración de líneas con diagramas de flujo, una caja registradora, un teléfono, una base de datos y una nube
 ---
 
@@ -30,7 +30,7 @@ Para probarlo en serio usé "mi-comercio", un **sistema de gestión comercial** 
 
 <Figure caption="Patrones de sintaxis EARS utilizados para estructurar requisitos sin ambigüedades.">
 
-![Plantillas de notación EARS](../../assets/blog/sdd-sobre-tdd-con-claude/patrones-ears.png)
+![Plantillas de notación EARS](../../assets/blog/sdd-in-practice/patrones-ears.png)
 
 </Figure>
 
@@ -69,7 +69,7 @@ El ciclo de vida de desarrollo de software (**SDLC**) nativo de IA transforma lo
 
 <Figure caption="Flujo iterativo desde el Setup hasta la Iteración con sus artefactos asociados.">
 
-![Diagrama del bucle SDLC nativo de IA](../../assets/blog/sdd-sobre-tdd-con-claude/ciclo-sdd.png)
+![Diagrama del bucle SDLC nativo de IA](../../assets/blog/sdd-in-practice/ciclo-sdd.png)
 
 </Figure>
 
@@ -85,7 +85,7 @@ Primero cerré `docs/constitution.md` para el frontend. Me interesaba que funcio
 
 <Figure caption="Árbol de documentación y carpetas docs/specs/NNN-*/ adaptadas al frontend.">
 
-![Estructura de documentación y specs generada](../../assets/blog/sdd-sobre-tdd-con-claude/estructura-docs.png)
+![Estructura de documentación y specs generada](../../assets/blog/sdd-in-practice/estructura-docs.png)
 
 </Figure>
 
@@ -96,20 +96,19 @@ En la práctica, el bucle me sirvió más como guardia de alcance que como magia
 <CaptureStack>
 <Figure caption="Vista de caja y ventas, con los atajos de teclado a la vista.">
 
-![Panel de ventas del POS, con el buscador, el resumen de compra y los atajos de teclado](../../assets/blog/sdd-sobre-tdd-con-claude/paneles-pos01.png)
+![Panel de ventas del POS, con el buscador, el resumen de compra y los atajos de teclado](../../assets/blog/sdd-in-practice/paneles-pos01.png)
 
 </Figure>
 
 <Figure caption="Vista de administración: importación de la lista de precios.">
 
-![Panel de administración del POS, en la pantalla para importar una lista de precios](../../assets/blog/sdd-sobre-tdd-con-claude/paneles-pos02.png)
+![Panel de administración del POS, en la pantalla para importar una lista de precios](../../assets/blog/sdd-in-practice/paneles-pos02.png)
 
 </Figure>
 
 </CaptureStack>
 
 Cuando el flujo ya estaba asentado, usé la misma lógica para planear el deploy. Reordené el repo para separar el proxy de desarrollo (Vite hacia `:8000`) del empaquetado final (FastAPI sirviendo `dist/`, migraciones con `alembic` y base en `docker compose`), y abrí specs para variables de entorno, CORS, cookies `httpOnly` y orden de arranque antes de tocar scripts.
-
 
 Si me quedo con dos aprendizajes de este tramo: primero, que la ganancia real de SDD está en los frenos mecánicos (`API-CONTRACT.md` y la constitución) y no en redactar más Markdown; segundo, que separar checks automáticos de una revisión manual por RF te ahorra confiar a ciegas en caja, redondeos y foco.
 
@@ -126,7 +125,6 @@ Aun así, voy a seguir usándolo: los resultados fueron buenos y me ordenó el r
 </Columns>
 
 > "Definir bien un problema es tener la mitad de la solución." <QuoteSource>— Charles Kettering (adaptado de "A problem well stated is a problem half solved")</QuoteSource>
-
 
 ## Bibliografía
 

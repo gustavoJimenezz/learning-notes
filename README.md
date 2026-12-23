@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-El sitio queda en `http://localhost:4321` y se actualiza al guardar. En desarrollo también se ven los borradores. No hace falta configurar ninguna variable de entorno.
+El sitio queda en `http://localhost:4321/learning-notes/` y se actualiza al guardar. En desarrollo también se ven los borradores. No hace falta configurar ninguna variable de entorno.
 
 Astro permite un solo servidor de desarrollo por proyecto. Si avisa de que ya hay uno en marcha, detenlo con `npx astro dev stop`.
 
@@ -44,11 +44,28 @@ cp .env.example .env   # y define APP_DOMAIN con tu dominio
 npm run build
 ```
 
-Se publica el contenido de `dist/` en la raíz del dominio, con HTTPS. El servidor debe responder con `404.html` y código 404 cuando la dirección no existe. Cambiar el dominio exige un nuevo build.
+El sitio se publica en `https://<dominio>/learning-notes/`. El prefijo está en `base`, en `astro.config.mjs`. Cambiar el dominio o el prefijo exige un nuevo build.
+
+`dist/` no contiene una carpeta `learning-notes`: el servidor asigna el prefijo. También debe responder con `404.html` y código 404 cuando la dirección no existe. Por ejemplo, con Nginx y el contenido de `dist/` copiado en `/var/www/learning-notes/`, dentro del bloque `server` con HTTPS:
+
+```nginx
+location = /learning-notes { return 301 /learning-notes/; }
+location /learning-notes/ {
+    alias /var/www/learning-notes/;
+    index index.html;
+    error_page 404 /learning-notes/404.html;
+}
+```
+
+Pasos para publicar:
+
+1. Define tu dominio real en `APP_DOMAIN` y ejecuta `npm run build`. No publiques un `dist/` generado con un dominio de ejemplo: aparece en la dirección canónica y en los datos para compartir.
+2. Copia el contenido de `dist/` en el servidor y adapta la configuración anterior. El ejemplo de Nginx no se ha probado todavía en un servidor real.
+3. Revisa en móvil y escritorio la portada, una nota, las imágenes, el cambio de tema y una dirección inexistente.
 
 ## Escribir una nota
 
-Crea un archivo `.mdx` en `src/content/blog/`. Su nombre define la dirección: `mi-nota.mdx` se publica en `/notas/mi-nota/`.
+Crea un archivo `.mdx` en `src/content/blog/`. Su nombre define la dirección y va en inglés: `my-note.mdx` se publica en `/learning-notes/notes/my-note/`.
 
 ```mdx
 ---
@@ -70,7 +87,7 @@ Resumen destacado, sin título.
 
 <Figure caption="Qué se ve en la captura.">
 
-![Texto alternativo](../../assets/blog/mi-nota/captura.png)
+![Texto alternativo](../../assets/blog/my-note/captura.png)
 
 </Figure>
 ```

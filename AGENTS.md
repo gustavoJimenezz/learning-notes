@@ -13,11 +13,12 @@ Gestor de paquetes: `npm`.
 ## Estilo y convenciones
 **Lenguaje**
 - TypeScript estricto: `"extends": "astro/tsconfigs/strict"` en `tsconfig.json`.
-- Código en inglés: identificadores, comentarios y mensajes del build. En español, el contenido y todo texto visible en la página, incluidas las direcciones.
+- Código en inglés: identificadores, comentarios y mensajes del build. En español, el contenido y todo texto visible en la página. Las direcciones, en inglés.
+- El sitio se publica bajo `/learning-notes` (`base` en `astro.config.mjs`). Los enlaces internos se construyen con `src/lib/paths.ts`.
 - Dominio público en `APP_DOMAIN`, definida en `.env` (no se versiona) y documentada en `.env.example`. No lo escribas en el código.
 
 **Nombres y ubicación**
-- `kebab-case` para rutas, archivos `.mdx` y carpetas de assets: `src/content/blog/sdd-sobre-tdd-con-claude.mdx`.
+- `kebab-case` para rutas, archivos `.mdx` y carpetas de assets: `src/content/blog/sdd-in-practice.mdx`.
 - `PascalCase` para componentes: `PostCard.astro`, `ImageFigure.astro`.
 - Imágenes de notas en `src/assets/blog/<slug>/`, con rutas relativas desde el `.mdx` para que Astro las optimice. Nunca en `public/`.
 

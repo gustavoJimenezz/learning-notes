@@ -40,9 +40,9 @@ describe('home page', () => {
     const html = await page(valid, 'index.html');
     const cards = html.match(/<article[\s\S]*?<\/article>/g) ?? [];
     expect(cards).toHaveLength(3);
-    expect(cards[0]).toContain('href="/notas/breve/"');
-    expect(cards[1]).toContain('href="/notas/capturas/"');
-    expect(cards[2]).toContain('href="/notas/completa/"');
+    expect(cards[0]).toContain('href="/learning-notes/notes/breve/"');
+    expect(cards[1]).toContain('href="/learning-notes/notes/capturas/"');
+    expect(cards[2]).toContain('href="/learning-notes/notes/completa/"');
     for (const text of [
       'Nota de prueba.',
       '10 de enero de 2026',
@@ -66,17 +66,21 @@ describe('404 page', () => {
   it('explains the problem and links to the home page', async () => {
     const html = await page(empty, '404.html');
     expect(html).toContain('Página no encontrada');
-    expect(html).toMatch(/<main[\s\S]*href="\/"[\s\S]*<\/main>/);
+    expect(html).toMatch(
+      /<main[\s\S]*href="\/learning-notes\/"[\s\S]*<\/main>/,
+    );
     expect(meta(html, 'robots')).toBe('noindex');
   });
 });
 
 describe('every page', () => {
-  it.each(['index.html', '404.html', 'notas/breve/index.html'])(
+  it.each(['index.html', '404.html', 'notes/breve/index.html'])(
     '%s has header, theme control and footer',
     async (path) => {
       const html = await page(valid, path);
-      expect(html).toMatch(/<header[\s\S]*href="\/"[\s\S]*<\/header>/);
+      expect(html).toMatch(
+        /<header[\s\S]*href="\/learning-notes\/"[\s\S]*<\/header>/,
+      );
       expect(html).toMatch(/<header[\s\S]*data-theme-toggle[\s\S]*<\/header>/);
       // The button only shows an icon, so its name must be in the markup.
       expect(html).toMatch(
@@ -87,12 +91,35 @@ describe('every page', () => {
   );
 
   it('offers title, description and an absolute image when shared', async () => {
-    const html = await page(valid, 'notas/breve/index.html');
+    const html = await page(valid, 'notes/breve/index.html');
     expect(meta(html, 'og:title')).toBe('Breve');
     expect(meta(html, 'og:description')).toBe('Nota de prueba.');
-    expect(meta(html, 'og:url')).toBe('https://notas.example.com/notas/breve/');
+    const url = 'https://notas.example.com/learning-notes/notes/breve/';
+    expect(meta(html, 'og:url')).toBe(url);
+    expect(html).toContain(`<link rel="canonical" href="${url}"`);
     const image = new URL(meta(html, 'og:image') ?? '');
     expect(image.origin).toBe('https://notas.example.com');
-    await expect(page(valid, image.pathname)).resolves.toBeTruthy();
+    // The server adds the base path; the files in dist/ do not include it.
+    expect(image.pathname).toMatch(/^\/learning-notes\//);
+    const file = image.pathname.replace('/learning-notes/', '');
+    await expect(page(valid, file)).resolves.toBeTruthy();
   });
+
+  it.each(['index.html', '404.html', 'notes/completa/index.html'])(
+    '%s keeps its links and assets under the base path',
+    async (path) => {
+      const html = await page(valid, path);
+      // Attributes, each srcset candidate and the font files in the styles.
+      const urls = [
+        ...html.matchAll(/(?:href|src|srcset)="(\/[^"]*)"/g),
+        ...html.matchAll(/url\(["']?(\/[^"')]+)/g),
+      ].flatMap(([, value]) =>
+        value.split(',').map((candidate) => candidate.trim()),
+      );
+      expect(urls.length).toBeGreaterThan(0);
+      expect(urls.filter((url) => !url.startsWith('/learning-notes/'))).toEqual(
+        [],
+      );
+    },
+  );
 });

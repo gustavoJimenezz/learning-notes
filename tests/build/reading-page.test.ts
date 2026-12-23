@@ -11,7 +11,7 @@ let brief: string;
 beforeAll(async () => {
   site = await buildSite('valid');
   const read = (id: string) =>
-    readFile(join(site.outDir, `notas/${id}/index.html`), 'utf8');
+    readFile(join(site.outDir, `notes/${id}/index.html`), 'utf8');
   [full, brief] = await Promise.all([read('completa'), read('breve')]);
 }, 60_000);
 

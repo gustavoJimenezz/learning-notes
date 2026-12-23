@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { notePath } from '../lib/paths';
 import PostMeta from './PostMeta.astro';
 
 interface Props {
@@ -12,7 +13,7 @@ const { post } = Astro.props;
 <article class="border-line border-b py-8">
   <h3 class="font-serif text-2xl leading-snug font-semibold wrap-anywhere">
     <a
-      href={`/notas/${post.id}/`}
+      href={notePath(post.id)}
       class="hover:text-accent-hover underline-offset-4 hover:underline"
     >
       {post.data.title}

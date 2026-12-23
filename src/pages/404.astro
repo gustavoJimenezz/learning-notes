@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { homePath } from '../lib/paths';
 ---
 
 <BaseLayout
@@ -14,7 +15,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     La dirección no existe o la nota cambió de lugar.
   </p>
   <a
-    href="/"
+    href={homePath()}
     class="text-accent hover:text-accent-hover underline underline-offset-4"
   >
     Volver a la portada
